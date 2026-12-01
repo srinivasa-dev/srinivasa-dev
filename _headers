@@ -1,2 +1,5 @@
 /assets/data/x-posts.json
   Cache-Control: no-cache, no-store, must-revalidate
+
+/assets/data/thoughts.json
+  Cache-Control: no-cache, no-store, must-revalidate

@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Close menu on link click
-        navLinks.querySelectorAll('a').forEach(link => {
+        // Close menu on link or action button click
+        navLinks.querySelectorAll('a, button').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
                 menuToggleBtn.setAttribute('aria-expanded', 'false');
@@ -105,7 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addEventListener('scroll', () => {
-        if (navbar && window.scrollY > lastScrollY && window.scrollY > 100) {
+        const isMobileMenuOpen = navLinks?.classList.contains('active');
+        if (navbar && !isMobileMenuOpen && window.scrollY > lastScrollY && window.scrollY > 100) {
             navbar.classList.add('nav-hidden');
         } else if (navbar) {
             navbar.classList.remove('nav-hidden');
@@ -247,9 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Projects show more toggle
-    const projectsList = document.querySelector('.projects-list');
-    const projectsToggle = document.querySelector('.projects-toggle');
+    // Legacy data-project-url support (if any)
     const projectCards = Array.from(document.querySelectorAll('.project-row[data-project-url]'));
 
     projectCards.forEach(card => {
@@ -275,292 +274,220 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    if (projectsList && projectsToggle) {
-        const visibleProjectCards = Array.from(projectsList.querySelectorAll('.project-row'));
-        const mobileLimit = Number(projectsList.dataset.projectLimitMobile || 4);
-        const desktopLimit = Number(projectsList.dataset.projectLimitDesktop || 6);
-        const isMobile = window.matchMedia('(max-width: 900px)').matches;
-        const initialVisibleCount = isMobile ? mobileLimit : desktopLimit;
-        const shouldCollapse = visibleProjectCards.length > initialVisibleCount;
+    // Projects page category filter
+    const filterButtons = Array.from(document.querySelectorAll('.filter-pill[data-filter]'));
+    const catalogGrid = document.querySelector('[data-projects-catalog]');
+    const projectsCountEl = document.querySelector('[data-projects-count]');
 
-        if (shouldCollapse) {
-            projectsList.classList.add('is-collapsed');
-            visibleProjectCards.forEach((card, index) => {
-                if (index >= initialVisibleCount) {
-                    card.classList.add('is-hidden');
+    if (filterButtons.length && catalogGrid) {
+        const catalogCards = Array.from(catalogGrid.querySelectorAll('.project-row[data-category]'));
+        const totalCount = catalogCards.length;
+        const validCategories = new Set(filterButtons.map(btn => btn.dataset.filter));
+
+        const applyFilter = (category, { updateUrl = true } = {}) => {
+            const activeCategory = validCategories.has(category) ? category : 'all';
+            let visibleCount = 0;
+
+            catalogCards.forEach(card => {
+                const matches = activeCategory === 'all' || card.dataset.category === activeCategory;
+                card.hidden = !matches;
+                if (matches) {
+                    visibleCount += 1;
                 }
             });
 
-            projectsToggle.hidden = false;
-            projectsToggle.textContent = 'Show more';
-            projectsToggle.setAttribute('aria-expanded', 'false');
-
-            projectsToggle.addEventListener('click', () => {
-                const isExpanded = projectsList.classList.toggle('is-collapsed') === false;
-                projectsToggle.textContent = isExpanded ? 'Show less' : 'Show more';
-                projectsToggle.setAttribute('aria-expanded', String(isExpanded));
+            filterButtons.forEach(button => {
+                const isSelected = button.dataset.filter === activeCategory;
+                button.setAttribute('aria-pressed', String(isSelected));
             });
-        }
+
+            if (projectsCountEl) {
+                const activeBtn = filterButtons.find(btn => btn.dataset.filter === activeCategory);
+                const label = activeBtn?.dataset.filterLabel || 'projects';
+                projectsCountEl.textContent = activeCategory === 'all'
+                    ? `Showing all ${totalCount} projects`
+                    : `Showing ${visibleCount} of ${totalCount} · ${label}`;
+            }
+
+            if (updateUrl) {
+                const url = new URL(window.location.href);
+                if (activeCategory === 'all') {
+                    url.searchParams.delete('category');
+                } else {
+                    url.searchParams.set('category', activeCategory);
+                }
+                window.history.replaceState({}, '', url);
+            }
+        };
+
+        const initialCategory = new URLSearchParams(window.location.search).get('category') || 'all';
+        applyFilter(initialCategory, { updateUrl: false });
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                applyFilter(button.dataset.filter || 'all');
+            });
+        });
     }
 
-    // URL-driven X post previews
+    // Latest Thoughts Bento Split (Featured Medium essay + X stream)
     const xPostsSection = document.querySelector('#latest-thoughts');
-    const xPostsContainer = document.querySelector('[data-x-posts]');
+    const thoughtsBento = document.querySelector('[data-thoughts-bento]');
     const xPostsDivider = document.querySelector('[data-x-posts-divider]');
-    const xCarouselControls = document.querySelector('[data-x-carousel-controls]');
-    const xCarouselPrevious = document.querySelector('[data-x-carousel-previous]');
-    const xCarouselNext = document.querySelector('[data-x-carousel-next]');
 
-    if (xPostsSection && xPostsContainer) {
-        const MAX_X_POSTS = 12;
-        const X_POST_URL_PATTERN = /^https:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]{1,15})\/status\/(\d+)(?:[/?#].*)?$/;
-        let controlsFrame;
+    if (xPostsSection && thoughtsBento) {
+        const buildFeaturedArticleCard = article => {
+            const card = document.createElement('article');
+            card.className = 'thought-featured-card';
 
-        const updateCarouselControls = () => {
-            if (!xCarouselControls || !xCarouselPrevious || !xCarouselNext) return;
+            const top = document.createElement('div');
+            const meta = document.createElement('div');
+            meta.className = 'thought-featured-meta';
 
-            const cardCount = xPostsContainer.querySelectorAll('.x-post-slot').length;
-            const mobileView = window.matchMedia('(max-width: 900px)').matches;
-            const exceedsThreshold = cardCount > (mobileView ? 1 : 3);
-            const hasOverflow = xPostsContainer.scrollWidth > xPostsContainer.clientWidth + 2;
-            const showControls = exceedsThreshold && hasOverflow;
-            const atStart = xPostsContainer.scrollLeft <= 2;
-            const atEnd = xPostsContainer.scrollLeft + xPostsContainer.clientWidth >= xPostsContainer.scrollWidth - 2;
+            const kicker = document.createElement('span');
+            kicker.className = 'thought-featured-kicker';
+            const kickerIcon = document.createElement('i');
+            kickerIcon.className = 'fa-brands fa-medium';
+            kickerIcon.setAttribute('aria-hidden', 'true');
+            kicker.append(kickerIcon, document.createTextNode(' Featured Essay · Medium'));
 
-            xCarouselControls.hidden = !showControls;
-            xCarouselPrevious.disabled = !showControls || atStart;
-            xCarouselNext.disabled = !showControls || atEnd;
-        };
+            const dateEl = document.createElement('span');
+            dateEl.className = 'thought-featured-date';
+            dateEl.textContent = article.date || '';
 
-        const scheduleControlsUpdate = () => {
-            window.clearTimeout(controlsFrame);
-            controlsFrame = window.setTimeout(updateCarouselControls, 0);
-        };
+            meta.append(kicker, dateEl);
 
-        const scrollCarousel = direction => {
-            const card = xPostsContainer.querySelector('.x-post-slot');
-            if (!card) return;
+            const heading = document.createElement('h3');
+            heading.className = 'thought-featured-title';
+            const titleLink = document.createElement('a');
+            titleLink.className = 'thought-featured-link';
+            titleLink.href = article.url;
+            titleLink.target = '_blank';
+            titleLink.rel = 'noopener noreferrer';
+            titleLink.textContent = article.title;
+            heading.append(titleLink);
 
-            const gap = Number.parseFloat(window.getComputedStyle(xPostsContainer).columnGap) || 0;
-            xPostsContainer.scrollBy({
-                left: direction * (card.getBoundingClientRect().width + gap),
-                behavior: 'smooth'
+            const excerpt = document.createElement('p');
+            excerpt.className = 'thought-featured-excerpt';
+            excerpt.textContent = article.excerpt || '';
+
+            top.append(meta, heading, excerpt);
+
+            const footer = document.createElement('div');
+            footer.className = 'thought-featured-footer';
+
+            const tagsWrap = document.createElement('div');
+            tagsWrap.className = 'thought-featured-tags';
+            (Array.isArray(article.tags) ? article.tags.slice(0, 3) : []).forEach(tagText => {
+                const tag = document.createElement('span');
+                tag.className = 'thought-featured-tag';
+                tag.textContent = tagText;
+                tagsWrap.append(tag);
             });
+
+            const cta = document.createElement('span');
+            cta.className = 'thought-featured-cta';
+            cta.setAttribute('aria-hidden', 'true');
+            const ctaIcon = document.createElement('i');
+            ctaIcon.className = 'fas fa-arrow-up-right-from-square';
+            cta.append(document.createTextNode('Read on Medium '), ctaIcon);
+
+            footer.append(tagsWrap, cta);
+            card.append(top, footer);
+            return card;
         };
 
-        xCarouselPrevious?.addEventListener('click', () => scrollCarousel(-1));
-        xCarouselNext?.addEventListener('click', () => scrollCarousel(1));
-        xPostsContainer.addEventListener('scroll', scheduleControlsUpdate, { passive: true });
+        const buildXStreamCard = posts => {
+            const stream = document.createElement('div');
+            stream.className = 'thoughts-stream-card';
 
-        window.addEventListener('resize', scheduleControlsUpdate);
+            posts.slice(0, 3).forEach(post => {
+                const item = document.createElement('article');
+                item.className = 'thought-stream-item';
 
-        const parseXPost = value => {
-            if (typeof value !== 'string') {
-                return null;
-            }
+                const link = document.createElement('a');
+                link.className = 'thought-stream-link';
+                link.href = post.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
 
-            const url = value.trim();
-            const match = url.match(X_POST_URL_PATTERN);
+                const meta = document.createElement('div');
+                meta.className = 'thought-stream-meta';
 
-            return match ? { url, id: match[2] } : null;
-        };
+                const handleWrap = document.createElement('span');
+                handleWrap.className = 'thought-stream-handle';
+                const xIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                xIcon.setAttribute('width', '13');
+                xIcon.setAttribute('height', '13');
+                xIcon.setAttribute('viewBox', '0 0 24 24');
+                xIcon.setAttribute('fill', 'currentColor');
+                xIcon.setAttribute('aria-hidden', 'true');
+                const xPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                xPath.setAttribute('d', 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z');
+                xIcon.append(xPath);
+                handleWrap.append(xIcon, document.createTextNode(post.handle || '@TheSyntaxSinner'));
 
-        const createSkeleton = () => {
-            const skeleton = document.createElement('div');
-            skeleton.className = 'x-post-skeleton';
-            skeleton.setAttribute('aria-hidden', 'true');
-            skeleton.innerHTML = Array.from({ length: 4 }, () => '<div class="x-post-skeleton-line"></div>').join('');
-            return skeleton;
-        };
+                const dateWrap = document.createElement('span');
+                dateWrap.className = 'thought-stream-date-wrap';
+                const dateText = document.createElement('span');
+                dateText.textContent = post.date || '';
+                const arrowIcon = document.createElement('i');
+                arrowIcon.className = 'fas fa-arrow-up-right-from-square';
+                arrowIcon.setAttribute('aria-hidden', 'true');
+                dateWrap.append(dateText, arrowIcon);
 
-        const showFallback = (slot, post) => {
-            slot.replaceChildren();
+                meta.append(handleWrap, dateWrap);
 
-            const fallback = document.createElement('div');
-            fallback.className = 'x-post-fallback';
+                const body = document.createElement('p');
+                body.className = 'thought-stream-text';
+                body.textContent = post.text || 'Read this post directly on X.';
 
-            const icon = document.createElement('i');
-            icon.className = 'fa-brands fa-x-twitter x-post-fallback-icon';
-            icon.setAttribute('aria-hidden', 'true');
-
-            const copy = document.createElement('p');
-            copy.className = 'x-post-fallback-copy';
-            copy.textContent = 'This preview could not load here. You can try opening the post directly on X.';
-
-            const link = document.createElement('a');
-            link.className = 'x-post-fallback-link';
-            link.href = post.url;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.innerHTML = 'View post on X <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>';
-
-            fallback.append(icon, copy, link);
-            slot.append(fallback);
-            scheduleControlsUpdate();
-        };
-
-        const loadXWidgets = () => new Promise((resolve, reject) => {
-            if (window.twttr?.widgets?.createTweet) {
-                resolve(window.twttr);
-                return;
-            }
-
-            const existingScript = document.querySelector('script[data-x-widgets]');
-            const script = existingScript || document.createElement('script');
-            let settled = false;
-
-            const finish = callback => value => {
-                if (settled) return;
-                settled = true;
-                window.clearTimeout(timeoutId);
-                callback(value);
-            };
-
-            const waitForWidgets = () => {
-                if (window.twttr?.widgets?.createTweet) {
-                    finish(resolve)(window.twttr);
-                } else {
-                    finish(reject)(new Error('X widgets were unavailable.'));
-                }
-            };
-
-            const timeoutId = window.setTimeout(
-                finish(reject),
-                10_000,
-                new Error('X widgets timed out.')
-            );
-
-            script.addEventListener('load', waitForWidgets, { once: true });
-            script.addEventListener('error', finish(reject), { once: true });
-
-            if (!existingScript) {
-                script.src = 'https://platform.twitter.com/widgets.js';
-                script.async = true;
-                script.charset = 'utf-8';
-                script.dataset.xWidgets = 'true';
-                document.head.append(script);
-            }
-        });
-
-        const renderXPosts = async posts => {
-            let widgets;
-
-            try {
-                widgets = await loadXWidgets();
-            } catch {
-                posts.forEach(({ post, slot }) => showFallback(slot, post));
-                return;
-            }
-
-            posts.forEach(({ post, slot, skeleton }) => {
-                let embedSeen = false;
-                let settled = false;
-
-                const observer = new MutationObserver(() => {
-                    const iframe = slot.querySelector('iframe');
-                    const hasEmbed = Boolean(iframe);
-
-                    if (hasEmbed) {
-                        embedSeen = true;
-                        skeleton.remove();
-                        scheduleControlsUpdate();
-                        return;
-                    }
-
-                    if (embedSeen && !settled) {
-                        settled = true;
-                        observer.disconnect();
-                        window.clearTimeout(timeoutId);
-                        showFallback(slot, post);
-                    }
-                });
-
-                const timeoutId = window.setTimeout(() => {
-                    if (!slot.querySelector('iframe')) {
-                        showFallback(slot, post);
-                    }
-                    settled = true;
-                    observer.disconnect();
-                }, 12_000);
-
-                observer.observe(slot, { childList: true, subtree: true });
-
-                widgets.widgets.createTweet(post.id, slot, {
-                    // cards: 'hidden', // uncomment if you want to hide media cards in the embedded tweet
-                    conversation: 'none', // hide the conversation thread below the tweet; change to 'all' to show the conversation or 'none' to hide it
-                    dnt: true, // enable Do Not Track to prevent tracking by X
-                    theme: 'light' // set the theme to light; change to 'dark' for dark mode
-                }).catch(() => {
-                    if (settled) return;
-                    settled = true;
-                    observer.disconnect();
-                    window.clearTimeout(timeoutId);
-                    showFallback(slot, post);
-                });
+                link.append(meta, body);
+                item.append(link);
+                stream.append(item);
             });
+
+            return stream;
         };
 
-        fetch('/api/x-posts')
+        const fetchThoughts = () => fetch('/api/thoughts')
             .then(response => {
-                if (!response.ok) {
-                    throw new Error('API failed');
-                }
+                if (!response.ok) throw new Error('Thoughts API failed');
                 return response.json();
             })
-            .catch(() => {
-                // Fallback to static JSON if API fails or for local dev without wrangler
-                return fetch('/assets/data/x-posts.json', { cache: 'no-store' })
-                    .then(r => {
-                        if (!r.ok) throw new Error('Could not load X post URLs.');
-                        return r.json();
-                    });
-            })
-            .then(values => {
-                if (!Array.isArray(values)) {
+            .catch(() => fetch('/assets/data/thoughts.json', { cache: 'no-store' })
+                .then(r => {
+                    if (!r.ok) throw new Error('Could not load thoughts data.');
+                    return r.json();
+                }));
+
+        fetchThoughts()
+            .then(data => {
+                const featuredArticle = data?.featuredArticle?.title && data?.featuredArticle?.url
+                    ? data.featuredArticle
+                    : null;
+                const xPosts = Array.isArray(data?.xPosts)
+                    ? data.xPosts.filter(post => post?.url)
+                    : [];
+
+                if (!featuredArticle && !xPosts.length) {
                     return;
                 }
 
-                const seenIds = new Set();
-                const posts = values
-                    .map(parseXPost)
-                    .filter(post => post && !seenIds.has(post.id) && seenIds.add(post.id))
-                    .slice(0, MAX_X_POSTS);
+                thoughtsBento.replaceChildren();
 
-                if (!posts.length) {
-                    return;
+                if (featuredArticle) {
+                    thoughtsBento.append(buildFeaturedArticleCard(featuredArticle));
+                } else {
+                    thoughtsBento.classList.add('thoughts-bento-stream-only');
                 }
 
-                const renderEntries = posts.map(post => {
-                    const slot = document.createElement('article');
-                    slot.className = 'x-post-slot';
-                    slot.setAttribute('aria-label', `Post preview from @${post.url.match(X_POST_URL_PATTERN)[1]}`);
-                    const skeleton = createSkeleton();
-                    slot.append(skeleton);
-                    xPostsContainer.append(slot);
-                    return { post, slot, skeleton };
-                });
+                if (xPosts.length) {
+                    thoughtsBento.append(buildXStreamCard(xPosts));
+                }
 
                 xPostsSection.hidden = false;
                 if (xPostsDivider) xPostsDivider.hidden = false;
-                scheduleControlsUpdate();
-
-                const loadPosts = () => renderXPosts(renderEntries);
-
-                if (!('IntersectionObserver' in window)) {
-                    loadPosts();
-                    return;
-                }
-
-                const observer = new IntersectionObserver(entries => {
-                    if (!entries.some(entry => entry.isIntersecting)) {
-                        return;
-                    }
-
-                    observer.disconnect();
-                    loadPosts();
-                }, { rootMargin: '500px 0px' });
-
-                observer.observe(xPostsSection);
             })
             .catch(() => {
                 xPostsSection.hidden = true;
@@ -586,13 +513,85 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             experienceToggle.hidden = false;
-            experienceToggle.textContent = 'Show more';
+            experienceToggle.textContent = 'Show earlier roles';
             experienceToggle.setAttribute('aria-expanded', 'false');
 
             experienceToggle.addEventListener('click', () => {
                 const isExpanded = experienceList.classList.toggle('is-collapsed') === false;
-                experienceToggle.textContent = isExpanded ? 'Show less' : 'Show more';
+                experienceToggle.textContent = isExpanded ? 'Show less' : 'Show earlier roles';
                 experienceToggle.setAttribute('aria-expanded', String(isExpanded));
+            });
+        }
+    }
+
+    // Beyond Code Photography Lightbox (<dialog>)
+    const lightbox = document.querySelector('#photo-lightbox');
+    const photoTiles = Array.from(document.querySelectorAll('.beyond-mosaic-tile[data-lightbox-index]'));
+
+    if (lightbox && photoTiles.length) {
+        const lightboxImg = lightbox.querySelector('[data-lightbox-img]');
+        const lightboxCount = lightbox.querySelector('[data-lightbox-count]');
+        const lightboxClose = lightbox.querySelector('[data-lightbox-close]');
+        const lightboxPrev = lightbox.querySelector('[data-lightbox-prev]');
+        const lightboxNext = lightbox.querySelector('[data-lightbox-next]');
+        let currentPhotoIndex = 0;
+
+        const photos = photoTiles.map(tile => {
+            const img = tile.querySelector('img');
+            return {
+                src: tile.dataset.fullSrc || img?.src || '',
+                alt: img?.alt || 'Photography frame'
+            };
+        });
+
+        const showPhotoAt = index => {
+            currentPhotoIndex = (index + photos.length) % photos.length;
+            const photo = photos[currentPhotoIndex];
+            if (lightboxImg) {
+                lightboxImg.src = photo.src;
+                lightboxImg.alt = photo.alt;
+            }
+            if (lightboxCount) {
+                lightboxCount.textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
+            }
+        };
+
+        photoTiles.forEach(tile => {
+            tile.addEventListener('click', () => {
+                const idx = Number(tile.dataset.lightboxIndex || 0);
+                showPhotoAt(idx);
+                lightbox.showModal();
+            });
+        });
+
+        lightboxClose?.addEventListener('click', () => lightbox.close());
+        lightboxPrev?.addEventListener('click', () => showPhotoAt(currentPhotoIndex - 1));
+        lightboxNext?.addEventListener('click', () => showPhotoAt(currentPhotoIndex + 1));
+
+        lightbox.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                showPhotoAt(currentPhotoIndex - 1);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                showPhotoAt(currentPhotoIndex + 1);
+            }
+        });
+
+        // Light-dismiss fallback for browsers without closedby attribute support (e.g., Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const outside = e => {
+                const r = lightbox.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            let pressedOutside = false;
+            lightbox.addEventListener('pointerdown', e => {
+                pressedOutside = outside(e);
+            });
+            lightbox.addEventListener('pointerup', e => {
+                if (pressedOutside && outside(e)) {
+                    lightbox.close();
+                }
             });
         }
     }

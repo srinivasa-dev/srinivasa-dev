@@ -1,0 +1,418 @@
+[
+  {
+    "id": "bitebook",
+    "number": "01",
+    "title": "Bitebook",
+    "summary": "An independent, map-centric personal food journal across Mysuru, Bengaluru, and Hyderabad featuring custom Leaflet pins, bounding-box search, and native English, Kannada, and Hindi localization.",
+    "category": "web",
+    "categoryLabel": "Web & Interactive",
+    "tags": ["React", "TypeScript", "PostgreSQL", "Leaflet"],
+    "featured": true,
+    "visibility": "private",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/bitebook.jpg",
+      "alt": "Bitebook interactive map and food journal preview",
+      "fit": "cover",
+      "position": "top"
+    },
+    "links": {
+      "primary": "https://thebitebook.in",
+      "live": "https://thebitebook.in"
+    }
+  },
+  {
+    "id": "over-the-horizon",
+    "number": "02",
+    "title": "Over The Horizon",
+    "summary": "An indie 3D low-poly planetary driving odyssey built with Three.js and WebGL. Explore 9 miniature spherical planets with custom gravity physics and procedural WebAudio soundscapes.",
+    "category": "web",
+    "categoryLabel": "Web & Interactive",
+    "tags": ["Three.js", "WebGL", "WebAudio", "Game"],
+    "featured": true,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/over-the-horizon.png",
+      "alt": "Over The Horizon 3D low-poly planetary driving game",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {
+      "primary": "https://overthehorizon.srinivasa.dev/",
+      "live": "https://overthehorizon.srinivasa.dev/",
+      "repo": "https://github.com/srinivasa-dev/over-the-horizon"
+    }
+  },
+  {
+    "id": "daily-kannada",
+    "number": "03",
+    "title": "Daily Kannada",
+    "summary": "A Flutter mobile app and web companion helping non-Kannada speakers learn everyday phrases through flashcards, quick translate, search, and text-to-speech pronunciation.",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Flutter",
+    "tags": ["Flutter", "Dart", "TTS", "Play Store"],
+    "featured": true,
+    "visibility": "private",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/daily-kannada.jpg",
+      "alt": "Daily Kannada Flutter app banner",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {
+      "primary": "https://play.google.com/store/apps/details?id=dev.srinivasa.dailykannada",
+      "store": "https://play.google.com/store/apps/details?id=dev.srinivasa.dailykannada"
+    }
+  },
+  {
+    "id": "crusader-home-server",
+    "number": "04",
+    "title": "Crusader Home Server",
+    "summary": "A headless 24/7 Mac mini Ubuntu home cloud (CasaOS, Nextcloud, MariaDB, Redis) paired with Crusader Brain—a 100% offline AI photo, OCR, face, and document search engine.",
+    "category": "ai-systems",
+    "categoryLabel": "AI & Systems",
+    "tags": ["Ubuntu", "Nextcloud", "Llama 3.2", "CLIP / OCR"],
+    "featured": true,
+    "visibility": "private",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/crusader-home-server.jpg",
+      "alt": "Crusader Home Server private cloud and offline AI architecture",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {}
+  },
+  {
+    "id": "retromp4fixer",
+    "number": "05",
+    "title": "RetroMP4 Fixer",
+    "summary": "A 100% private in-browser video and audio repair utility for vintage JXD, Dingoo, and 2000s handheld recordings powered by WebAssembly FFmpeg with zero server uploads.",
+    "category": "tools-iot",
+    "categoryLabel": "Tools & IoT",
+    "tags": ["WebAssembly", "FFmpeg", "JavaScript", "Privacy"],
+    "featured": true,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/retromp4fixer.png",
+      "alt": "RetroMP4 Fixer in-browser WebAssembly restoration tool",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {
+      "primary": "https://retromp4fixer.srinivasa.dev",
+      "live": "https://retromp4fixer.srinivasa.dev",
+      "repo": "https://github.com/srinivasa-dev/retromp4fixer"
+    }
+  },
+  {
+    "id": "wheel-slider",
+    "number": "06",
+    "title": "wheel_slider",
+    "summary": "A highly customizable Dart and Flutter package that renders smooth wheel-like scrolling pickers with extensive customization options across mobile, web, and desktop.",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Flutter",
+    "tags": ["Flutter", "Dart", "pub.dev", "Open Source"],
+    "featured": true,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/wheel_slider.gif",
+      "alt": "wheel_slider Flutter package animation demo",
+      "fit": "contain",
+      "position": "center"
+    },
+    "links": {
+      "primary": "https://pub.dev/packages/wheel_slider",
+      "live": "https://pub.dev/packages/wheel_slider",
+      "repo": "https://github.com/srinivasa-dev/wheel_slider"
+    }
+  },
+  {
+    "id": "legacy-mac-usb-creator",
+    "number": "07",
+    "title": "Legacy macOS USB Creator",
+    "summary": "A zero-friction Python CLI utility to create authentic bootable legacy macOS USB installers on modern Apple Silicon and Intel Macs without AMFI signing blocks.",
+    "category": "tools-iot",
+    "categoryLabel": "Tools & IoT",
+    "tags": ["Python", "macOS", "CLI", "Open Source"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/legacy-mac-usb-creator.jpg",
+      "alt": "Legacy macOS USB Creator utility banner",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {
+      "primary": "https://github.com/srinivasa-dev/legacy-mac-usb-creator",
+      "repo": "https://github.com/srinivasa-dev/legacy-mac-usb-creator",
+      "article": "https://srinivasa-yadav.medium.com/apple-left-my-2011-mac-for-dead-a-1-line-python-fix-brought-it-back-to-life-b99ce91442c7"
+    }
+  },
+  {
+    "id": "strava-ai-worker",
+    "number": "08",
+    "title": "Strava AI Worker",
+    "summary": "A serverless Cloudflare Worker that listens to Strava webhooks, fetches Open-Meteo ride weather, and uses Google Gemini to write natural cycling activity titles and summaries.",
+    "category": "ai-systems",
+    "categoryLabel": "AI & Systems",
+    "tags": ["Cloudflare Workers", "Gemini AI", "Strava API", "Open-Meteo"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/strava-ai-worker.jpg",
+      "alt": "Strava AI Worker architecture banner",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {
+      "primary": "https://github.com/srinivasa-dev/strava-ai-worker",
+      "repo": "https://github.com/srinivasa-dev/strava-ai-worker",
+      "article": "https://medium.com/@srinivasa-yadav/strava-x-ai-part-1-why-i-built-an-ai-to-write-my-strava-titles-d1e99ca74acb"
+    }
+  },
+  {
+    "id": "severance-mdr-console",
+    "number": "09",
+    "title": "Severance MDR Console",
+    "summary": "A Flutter-built cross-platform console UI inspired by Severance, simulating Macro Data Refinement bins and surreal corporate workflows for Web, macOS, and Windows.",
+    "category": "web",
+    "categoryLabel": "Web & Interactive",
+    "tags": ["Flutter", "Web & Desktop", "UI Concept", "Open Source"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/severance-mdr-console.png",
+      "alt": "Severance MDR Console Flutter desktop and web UI",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {
+      "primary": "https://mdrconsole.srinivasa.dev/",
+      "live": "https://mdrconsole.srinivasa.dev/",
+      "repo": "https://github.com/srinivasa-dev/severance-mdr-console"
+    }
+  },
+  {
+    "id": "water-tank-monitor",
+    "number": "10",
+    "title": "Smart Water Tank Monitor",
+    "summary": "A smart water tank level monitoring system using an ESP8266 microcontroller, ultrasonic sensing, and a Cloudflare Worker to deliver live water level readings.",
+    "category": "tools-iot",
+    "categoryLabel": "Tools & IoT",
+    "tags": ["ESP8266", "IoT", "Cloudflare Workers", "Hardware"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/smart-water-tank-ss.jpeg",
+      "alt": "Smart Water Tank Monitor dashboard screenshot",
+      "fit": "cover",
+      "position": "top"
+    },
+    "links": {
+      "primary": "https://water-tank-monitor.srinivasa.dev",
+      "live": "https://water-tank-monitor.srinivasa.dev",
+      "repo": "https://github.com/srinivasa-dev/water-tank-monitor"
+    }
+  },
+  {
+    "id": "lavanena-bhojyam",
+    "number": "11",
+    "title": "Lavanena Bhojyam",
+    "summary": "A built-for-fun interactive static meme site featuring a custom audio/video player, animated salt-sprinkle easter eggs, clickable quote sharing, and light/dark theming.",
+    "category": "web",
+    "categoryLabel": "Web & Interactive",
+    "tags": ["HTML / CSS", "JavaScript", "Interactive", "For Fun"],
+    "featured": false,
+    "visibility": "private",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/lavanena-bhojyam.jpg",
+      "alt": "Lavanena Bhojyam interactive meme site preview",
+      "fit": "cover",
+      "position": "top"
+    },
+    "links": {
+      "primary": "https://lavanenabhojyam.in/",
+      "live": "https://lavanenabhojyam.in/"
+    }
+  },
+  {
+    "id": "kiosk-controller",
+    "number": "12",
+    "title": "Android Kiosk Controller",
+    "summary": "A native Kotlin Android Device Owner application enforcing true kiosk lockdown with multi-app allowlisting, auto-boot launch, and password-protected exit.",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Flutter",
+    "tags": ["Kotlin", "Android", "Jetpack Compose", "Device Owner"],
+    "featured": false,
+    "visibility": "private",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/kiosk-controller.jpg",
+      "alt": "Android Kiosk Controller app showcase",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {}
+  },
+  {
+    "id": "namma-bengaluru-metro",
+    "number": "13",
+    "title": "Namma Bengaluru Metro",
+    "summary": "A cross-platform Flutter application built to explore Namma Bengaluru Metro lines, stations, and route details across Android, iOS, and Web.",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Flutter",
+    "tags": ["Flutter", "Dart", "Transit", "Open Source"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/projects/namma-bengaluru-metro.png",
+      "alt": "Namma Bengaluru Metro Flutter app graphic",
+      "fit": "cover",
+      "position": "center"
+    },
+    "links": {
+      "primary": "https://srinivasa-dev.github.io/namma_bengaluru_metro/",
+      "live": "https://srinivasa-dev.github.io/namma_bengaluru_metro/",
+      "repo": "https://github.com/srinivasa-dev/namma_bengaluru_metro"
+    }
+  },
+  {
+    "id": "link-in-bio",
+    "number": "14",
+    "title": "link-in-bio",
+    "summary": "A minimal, customizable link-in-bio website built with HTML, CSS, and JavaScript to showcase key profiles, writing, and shipped work in one clean page.",
+    "category": "web",
+    "categoryLabel": "Web & Interactive",
+    "tags": ["HTML / CSS", "JavaScript", "Static Site"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/link_in_bio_ss.png",
+      "alt": "link-in-bio minimal web page screenshot",
+      "fit": "cover",
+      "position": "top"
+    },
+    "links": {
+      "primary": "https://links.srinivasa.dev/",
+      "live": "https://links.srinivasa.dev/",
+      "repo": "https://github.com/srinivasa-dev/link-in-bio"
+    }
+  },
+  {
+    "id": "calup",
+    "number": "15",
+    "title": "CalUp",
+    "summary": "A Flutter-based event management product built for corporate events, group travel, and hospitality workflows with smart check-ins and real-time updates backed by Firebase and Django.",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Flutter",
+    "tags": ["Flutter", "Firebase", "Django", "Production"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "cover",
+      "coverClass": "project-cover-calup",
+      "alt": "CalUp event management app"
+    },
+    "links": {
+      "primary": "https://www.1985.co.in/calup/",
+      "live": "https://www.1985.co.in/calup/"
+    }
+  },
+  {
+    "id": "stamp",
+    "number": "16",
+    "title": "Stamp",
+    "summary": "An offline-first Flutter healthcare app for tuberculosis treatment monitoring, featuring daily reminders, gamified patient engagement, and cloud-connected reporting.",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Flutter",
+    "tags": ["Flutter", "Offline-First", "Healthcare", "Production"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "cover",
+      "coverClass": "project-cover-stamp",
+      "alt": "Stamp healthcare Flutter app"
+    },
+    "links": {
+      "primary": "https://www.1985.co.in/stamp/",
+      "live": "https://www.1985.co.in/stamp/"
+    }
+  },
+  {
+    "id": "stockal",
+    "number": "17",
+    "title": "Stockal",
+    "summary": "A Flutter investment platform focused on cross-border stock trading, combining real-time market data, scalable backend integrations, and a smooth mobile experience.",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Flutter",
+    "tags": ["Flutter", "FinTech", "REST APIs", "Production"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "cover",
+      "coverClass": "project-cover-stockal",
+      "alt": "Stockal investment Flutter app"
+    },
+    "links": {
+      "primary": "https://www.1985.co.in/stockal/",
+      "live": "https://www.1985.co.in/stockal/"
+    }
+  },
+  {
+    "id": "flutter-instagram-clone",
+    "number": "18",
+    "title": "Flutter Instagram Clone",
+    "summary": "A complete UI clone of Instagram built using Flutter and Dart, showcasing complex nested layouts, state management, and custom widget implementations.",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Flutter",
+    "tags": ["Flutter", "Dart", "UI Clone", "Open Source"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/instagram_clone_ss.png",
+      "alt": "Flutter Instagram Clone screenshot",
+      "fit": "cover",
+      "position": "top"
+    },
+    "links": {
+      "primary": "https://github.com/srinivasa-dev/Flutter-Instagram-Clone",
+      "repo": "https://github.com/srinivasa-dev/Flutter-Instagram-Clone"
+    }
+  },
+  {
+    "id": "ai-face-generator",
+    "number": "19",
+    "title": "AI Face Generator",
+    "summary": "An AI-powered application built with C++ and Flutter to generate realistic synthetic human faces that do not exist in real life.",
+    "category": "ai-systems",
+    "categoryLabel": "AI & Systems",
+    "tags": ["Flutter", "C++", "AI / ML", "Cross-Platform"],
+    "featured": false,
+    "visibility": "public",
+    "media": {
+      "type": "image",
+      "src": "/assets/imgs/ai_face_generator_ss.png",
+      "alt": "AI Face Generator Flutter app screenshot",
+      "fit": "cover",
+      "position": "top"
+    },
+    "links": {
+      "primary": "https://srinivasa-dev.github.io/ai-face-generator/",
+      "live": "https://srinivasa-dev.github.io/ai-face-generator/",
+      "repo": "https://github.com/srinivasa-dev/ai-face-generator"
+    }
+  }
+]

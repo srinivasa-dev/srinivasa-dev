@@ -30,13 +30,32 @@ export async function onRequestGet(context) {
     }
 }
 
+function normalizePostEntry(item) {
+    if (typeof item === "string") {
+        const url = item.trim();
+        return url ? url : null;
+    }
+    if (item && typeof item === "object" && typeof item.url === "string") {
+        const url = item.url.trim();
+        if (!url) return null;
+        const note = typeof item.note === "string" ? item.note.trim() : "";
+        return note ? { url, note } : url;
+    }
+    return null;
+}
+
+function getEntryUrl(item) {
+    return typeof item === "string" ? item : item?.url || "";
+}
+
 export async function onRequestPost(context) {
     const { request, env } = context;
     if (!checkAuth(request, env)) return new Response("Unauthorized", { status: 401 });
 
     try {
         const data = await request.json();
-        const url = data.url;
+        const normalized = normalizePostEntry(data?.note ? { url: data.url, note: data.note } : data?.url);
+        const url = getEntryUrl(normalized);
         if (!url || (!url.includes("x.com/") && !url.includes("twitter.com/"))) {
             return new Response("Invalid URL", { status: 400 });
         }
@@ -44,8 +63,8 @@ export async function onRequestPost(context) {
         const postsStr = await env.X_POSTS_KV.get("posts");
         let posts = postsStr ? JSON.parse(postsStr) : [];
 
-        if (!posts.includes(url)) {
-            posts.unshift(url);
+        if (!posts.some(item => getEntryUrl(item) === url)) {
+            posts.unshift(normalized);
             if (posts.length > 50) posts = posts.slice(0, 50);
             await env.X_POSTS_KV.put("posts", JSON.stringify(posts));
         }
@@ -63,11 +82,12 @@ export async function onRequestPut(context) {
         const data = await request.json();
         const newPosts = data.posts;
         if (!Array.isArray(newPosts)) {
-            return new Response("Invalid data format. Expected an array of URLs.", { status: 400 });
+            return new Response("Invalid data format. Expected an array of posts.", { status: 400 });
         }
-        
-        await env.X_POSTS_KV.put("posts", JSON.stringify(newPosts));
-        return new Response(JSON.stringify({ success: true, posts: newPosts }), { status: 200 });
+
+        const cleanedPosts = newPosts.map(normalizePostEntry).filter(Boolean);
+        await env.X_POSTS_KV.put("posts", JSON.stringify(cleanedPosts));
+        return new Response(JSON.stringify({ success: true, posts: cleanedPosts }), { status: 200 });
     } catch (e) {
         return new Response(JSON.stringify({ error: e.message }), { status: 500 });
     }
@@ -84,7 +104,7 @@ export async function onRequestDelete(context) {
         const postsStr = await env.X_POSTS_KV.get("posts");
         let posts = postsStr ? JSON.parse(postsStr) : [];
         
-        posts = posts.filter(url => url !== urlToRemove);
+        posts = posts.filter(item => getEntryUrl(item) !== urlToRemove);
         await env.X_POSTS_KV.put("posts", JSON.stringify(posts));
         
         return new Response(JSON.stringify({ success: true, posts }), { status: 200 });

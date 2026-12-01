@@ -263,6 +263,60 @@
             font-size: 1.5rem;
         }
 
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 20px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            line-height: 1;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .hero-cta--primary {
+            background: #0A0A0A;
+            color: #FFFFFF;
+            border: 1.5px solid #0A0A0A;
+        }
+
+        .hero-cta--secondary {
+            background: #FFFFFF;
+            color: #0A0A0A;
+            border: 1.5px solid #18181B;
+        }
+
+        .hero-social-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #FAFAFA;
+            border: 1px solid #E4E4E7;
+            color: #0A0A0A;
+            font-size: 1.05rem;
+            text-decoration: none;
+        }
+
         .hero-img-box img {
             width: 100%;
             max-width: 620px;
@@ -283,7 +337,7 @@
 
             .nav-links {
                 position: absolute;
-                top: calc(100% + 0.75rem);
+                top: 100%;
                 left: 50%;
                 right: auto;
                 width: 100vw;
@@ -346,6 +400,9 @@
 
             .hero-img-box img {
                 margin: 0 auto;
+                max-height: 240px;
+                width: auto;
+                max-width: 100%;
             }
         }
 
@@ -356,6 +413,19 @@
 
             .section {
                 padding: 72px 0;
+            }
+
+            #hero {
+                min-height: auto;
+                padding: 84px 0 48px;
+            }
+
+            .hero-content-wrapper {
+                gap: 20px;
+            }
+
+            .hero-img-box img {
+                max-height: 190px;
             }
 
             .nav-links {
@@ -394,7 +464,7 @@
                     "url": "https://srinivasa.dev/",
                     "jobTitle": "Flutter Developer",
                     "image": "https://srinivasa.dev/assets/imgs/social-preview.jpg",
-                    "description": "Srinivasa Yadav, also known as Srinivasa, is a Flutter developer in Bengaluru building scalable mobile and web apps with Flutter, Dart, Firebase, REST APIs, and TypeScript.",
+                    "description": "Srinivasa Yadav, also known as Srinivasa, is a Flutter developer in Bengaluru with 6+ years of experience building scalable mobile and web apps with Flutter, Dart, Firebase, REST APIs, TypeScript, and Cloudflare Workers.",
                     "worksFor": {
                         "@type": "Organization",
                         "name": "NexTurn"
@@ -409,14 +479,22 @@
                         "Firebase",
                         "REST APIs",
                         "TypeScript",
+                        "JavaScript",
                         "Node.js",
+                        "WebGL",
+                        "Three.js",
+                        "Python",
+                        "PostgreSQL",
+                        "Cloudflare Workers",
+                        "Offline AI",
+                        "CI/CD",
                         "Mobile app development",
                         "Cross-platform app development"
                     ],
                     "hasOccupation": {
                         "@type": "Occupation",
                         "name": "Flutter Developer",
-                        "skills": "Flutter, Dart, Firebase, REST APIs, TypeScript, Node.js, mobile app development"
+                        "skills": "Flutter, Dart, Firebase, REST APIs, TypeScript, Node.js, WebGL, Three.js, Cloudflare Workers, CI/CD, mobile app development"
                     },
                     "homeLocation": {
                         "@type": "Place",
@@ -450,6 +528,7 @@
                     "url": "https://srinivasa.dev/",
                     "name": "Srinivasa Yadav - Flutter Developer",
                     "description": "Profile and portfolio page for Srinivasa Yadav, also known as Srinivasa, Flutter developer in Bengaluru.",
+                    "significantLink": "https://srinivasa.dev/projects",
                     "about": {
                         "@id": "https://srinivasa.dev/#srinivasa-yadav"
                     },
@@ -540,7 +619,7 @@
     <!-- Devicon for precise skill icons -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/sn.css?v=20260618-2" onerror="window.__appBoot?.markFailed('We could not load the page properly. Please refresh and try again.')">
+    <link rel="stylesheet" href="/assets/css/sn.css?v=20261201-7" onerror="window.__appBoot?.markFailed('We could not load the page properly. Please refresh and try again.')">
 </head>
 
 <body>
@@ -565,9 +644,9 @@
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#beyond-code" class="mobile-only-nav">Beyond Code</a>
-                <a href="javascript:void(0)" class="mobile-only-nav nav-terminal-link" data-terminal-launch>
+                <button type="button" class="mobile-only-nav nav-terminal-link" data-terminal-launch>
                     <span class="nav-terminal-text">Terminal mode</span>
-                </a>
+                </button>
                 <a href="#contact">Contact Me</a>
             </nav>
             <div class="nav-actions">
@@ -588,19 +667,23 @@
                 <h1 class="hero-title"><span class="fw-bold">Flutter</span> <span class="outlined-text">Developer</span>
                 </h1>
                 <p class="hero-description">
-                    Experienced Flutter Developer with 5+ years of expertise in building scalable, high-performance
+                    Experienced Flutter Developer with 6+ years of expertise in building scalable, high-performance
                     mobile applications. Passionate about clean code, robust backend integrations, and crafting seamless
                     cross-platform user experiences.
                 </p>
-                <div class="hero-social">
-                    <a href="https://github.com/srinivasa-dev" class="social-icon" aria-label="Srinivasa Yadav on GitHub" rel="me"><i
-                            class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com/in/srinivasa-yadav" class="social-icon" aria-label="Srinivasa Yadav on LinkedIn" rel="me"><i
-                            class="fab fa-linkedin-in"></i></a>
-                    <a href="mailto:hello@srinivasa.dev" class="social-icon" aria-label="Email"><i
-                            class="fas fa-envelope"></i></a>
-                    <a href="https://medium.com/@srinivasa-yadav" class="social-icon" aria-label="Srinivasa Yadav on Medium" rel="me"
-                        target="_blank"><i class="fab fa-medium"></i></a>
+                <div class="hero-actions">
+                    <a href="/projects" class="hero-cta hero-cta--primary">View Projects <span aria-hidden="true">&#8594;</span></a>
+                    <a href="#contact" class="hero-cta hero-cta--secondary">Contact Me</a>
+                    <div class="hero-social-inline">
+                        <a href="https://github.com/srinivasa-dev" class="hero-social-btn" aria-label="Srinivasa Yadav on GitHub" rel="me"><i
+                                class="fab fa-github" aria-hidden="true"></i></a>
+                        <a href="https://linkedin.com/in/srinivasa-yadav" class="hero-social-btn" aria-label="Srinivasa Yadav on LinkedIn" rel="me"><i
+                                class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="mailto:hello@srinivasa.dev" class="hero-social-btn" aria-label="Email"><i
+                                class="fas fa-envelope" aria-hidden="true"></i></a>
+                        <a href="https://medium.com/@srinivasa-yadav" class="hero-social-btn" aria-label="Srinivasa Yadav on Medium" rel="me noopener noreferrer"
+                            target="_blank"><i class="fab fa-medium" aria-hidden="true"></i></a>
+                    </div>
                 </div>
             </div>
             <div class="hero-img-box">
@@ -640,12 +723,12 @@
                 <div id="skills" class="about-skills">
                     <div class="about-skills-heading">Core Skills</div>
                     <div class="skills-grid skills-grid-compact">
-                        <div class="skill-card">
-                            <i class="devicon-flutter-plain"></i>
+                        <div class="skill-card skill-card--primary">
+                            <i class="devicon-flutter-plain" aria-hidden="true"></i>
                             <span>Flutter</span>
                         </div>
-                        <div class="skill-card">
-                            <i class="devicon-dart-plain"></i>
+                        <div class="skill-card skill-card--primary">
+                            <i class="devicon-dart-plain" aria-hidden="true"></i>
                             <span>Dart</span>
                         </div>
                         <div class="skill-card">
@@ -695,13 +778,15 @@
     <!-- Experience Section -->
     <section id="experience" class="section bg-black">
         <div class="container">
+            <p class="exp-eyebrow">2020 — Present · 6+ Years</p>
             <h2 class="section-title">My <span class="fw-bold">Experience</span></h2>
             <div class="experience-list" data-experience-limit="3">
 
-                <div class="experience-card">
+                <article class="experience-card experience-card-current">
+                    <span class="exp-timeline-node" aria-hidden="true"></span>
                     <div class="exp-header">
                         <div class="exp-title">
-                            <i class="fas fa-cloud exp-logo text-white"></i>
+                            <i class="fas fa-cloud exp-logo text-white" aria-hidden="true"></i>
                             <div class="exp-title-block">
                                 <div class="exp-company">NexTurn</div>
                                 <div class="exp-role">Cloud Frontend Engineer</div>
@@ -710,16 +795,22 @@
                         </div>
                         <div class="exp-date">Dec 2024 - Present</div>
                     </div>
-                    <p class="exp-desc">
-                        Lead the design and development of Flutter applications, combining scalable architecture, 
-                        AI-driven engineering solutions, and performance optimization to deliver high-quality mobile experiences.
-                    </p>
-                </div>
+                    <div class="exp-metrics">
+                        <span class="exp-metric">3× Faster Performance</span>
+                        <span class="exp-metric">~33% Smaller App Size</span>
+                        <span class="exp-metric">GenAI Dev Tooling</span>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Led a Flutter performance initiative achieving up to 3× faster runtime and defined scalable Bloc, Provider, and GetX architecture standards.</li>
+                        <li>Built internal Generative AI engineering tools and contributed to Node.js and TypeScript backend services.</li>
+                    </ul>
+                </article>
 
-                <div class="experience-card">
+                <article class="experience-card">
+                    <span class="exp-timeline-node" aria-hidden="true"></span>
                     <div class="exp-header">
                         <div class="exp-title">
-                            <i class="fas fa-utensils exp-logo text-white"></i>
+                            <i class="fas fa-utensils exp-logo text-white" aria-hidden="true"></i>
                             <div class="exp-title-block">
                                 <div class="exp-company">ChefKart</div>
                                 <div class="exp-role">Software Engineer</div>
@@ -728,16 +819,22 @@
                         </div>
                         <div class="exp-date">May 2023 - Dec 2024</div>
                     </div>
-                    <p class="exp-desc">
-                        Led the partner-side Flutter app end to end, improving performance, accelerating issue
-                        resolution, and building supporting backend functions with TypeScript and Node.js.
-                    </p>
-                </div>
+                    <div class="exp-metrics">
+                        <span class="exp-metric">83% → 99% Bug-Free Rate</span>
+                        <span class="exp-metric">40% Faster Loads</span>
+                        <span class="exp-metric">90% Issues Resolved &lt;24h</span>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Owned end-to-end development and release cycles of the partner-side Flutter app, increasing user engagement by 20%.</li>
+                        <li>Built supporting backend functions with TypeScript and Node.js and partnered with QA to stabilize partner workflows.</li>
+                    </ul>
+                </article>
 
-                <div class="experience-card">
+                <article class="experience-card">
+                    <span class="exp-timeline-node" aria-hidden="true"></span>
                     <div class="exp-header">
                         <div class="exp-title">
-                            <i class="fas fa-ship exp-logo text-white"></i>
+                            <i class="fas fa-ship exp-logo text-white" aria-hidden="true"></i>
                             <div class="exp-title-block">
                                 <div class="exp-company">A.P. Moller - Maersk</div>
                                 <div class="exp-role">Associate Software Engineer</div>
@@ -746,16 +843,20 @@
                         </div>
                         <div class="exp-date">Jul 2022 - Jan 2023</div>
                     </div>
-                    <p class="exp-desc">
-                        Built high-performance Flutter applications and improved delivery speed through more efficient
-                        development practices.
-                    </p>
-                </div>
+                    <div class="exp-metrics">
+                        <span class="exp-metric">30% Faster Load Speed</span>
+                        <span class="exp-metric">Flutter · Agile</span>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Built high-performance Flutter applications with 30% faster load speed and improved delivery velocity across cross-functional teams.</li>
+                    </ul>
+                </article>
 
-                <div class="experience-card">
+                <article class="experience-card">
+                    <span class="exp-timeline-node" aria-hidden="true"></span>
                     <div class="exp-header">
                         <div class="exp-title">
-                            <i class="fas fa-laptop-code exp-logo text-white"></i>
+                            <i class="fas fa-laptop-code exp-logo text-white" aria-hidden="true"></i>
                             <div class="exp-title-block">
                                 <div class="exp-company">1985 Web Solutions</div>
                                 <div class="exp-role">Software Engineer</div>
@@ -764,16 +865,20 @@
                         </div>
                         <div class="exp-date">Sep 2020 - Feb 2022</div>
                     </div>
-                    <p class="exp-desc">
-                        Delivered websites, Flutter apps, and Django-backed features while supporting large client
-                        projects and day-to-day development workflow.
-                    </p>
-                </div>
+                    <div class="exp-metrics">
+                        <span class="exp-metric">Flutter · Django</span>
+                        <span class="exp-metric">REST APIs</span>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Delivered production Flutter apps, web interfaces, and Django-backed features for corporate-client products including CalUp, Stamp, and Stockal.</li>
+                    </ul>
+                </article>
 
-                <div class="experience-card">
+                <article class="experience-card">
+                    <span class="exp-timeline-node" aria-hidden="true"></span>
                     <div class="exp-header">
                         <div class="exp-title">
-                            <i class="fas fa-satellite exp-logo text-white"></i>
+                            <i class="fas fa-satellite exp-logo text-white" aria-hidden="true"></i>
                             <div class="exp-title-block">
                                 <div class="exp-company">Indian Space Research Organisation (ISRO)</div>
                                 <div class="exp-role">Onboard Software Development Group</div>
@@ -782,14 +887,18 @@
                         </div>
                         <div class="exp-date">Jan 2020 - Apr 2020</div>
                     </div>
-                    <p class="exp-desc">
-                        Built a thermal management project focused on database design and handling.
-                    </p>
-                </div>
+                    <div class="exp-metrics">
+                        <span class="exp-metric">Database Design</span>
+                        <span class="exp-metric">JavaScript</span>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Built a satellite thermal management web tool focused on database design and telemetry data handling.</li>
+                    </ul>
+                </article>
 
             </div>
             <div class="experience-actions">
-                <button type="button" class="experience-toggle" aria-expanded="false" hidden>Show more</button>
+                <button type="button" class="experience-toggle" aria-expanded="false" hidden>Show earlier roles</button>
             </div>
         </div>
     </section>
@@ -799,172 +908,187 @@
         <div class="container">
             <h2 class="section-title">My <span class="fw-bold">Projects</span></h2>
 
-            <div class="projects-list" data-project-limit-mobile="4" data-project-limit-desktop="6">
+            <div class="projects-list projects-list-featured">
 
-                <div class="project-row" data-project-url="https://pub.dev/packages/wheel_slider" role="link" tabindex="0" aria-label="Open wheel_slider project">
+                <article class="project-row" data-category="web">
+                    <div class="project-img-wrapper">
+                        <div class="project-media">
+                            <img src="/assets/imgs/projects/bitebook.jpg" alt="Bitebook interactive map and food journal preview" class="project-media-img project-media-top" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta-row">
+                            <div class="project-num">01</div>
+                        <span class="project-category-badge">Web &amp; Interactive</span>
+                        </div>
+                        <h3 class="project-title"><a href="https://thebitebook.in" class="project-primary-link" target="_blank" rel="noopener noreferrer">Bitebook</a></h3>
+                        <p class="project-desc">
+                            An independent, map-centric personal food journal across Mysuru, Bengaluru, and Hyderabad featuring custom Leaflet pins, bounding-box search, and native English, Kannada, and Hindi localization.
+                        </p>
+                        <div class="project-tags">
+                        <span class="project-tag">React</span>
+                        <span class="project-tag">TypeScript</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">Leaflet</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="project-links-group">
+                            <a href="https://thebitebook.in" class="project-action-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
+                        </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-row" data-category="web">
+                    <div class="project-img-wrapper">
+                        <div class="project-media">
+                            <img src="/assets/imgs/projects/over-the-horizon.png" alt="Over The Horizon 3D low-poly planetary driving game" class="project-media-img" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta-row">
+                            <div class="project-num">02</div>
+                        <span class="project-category-badge">Web &amp; Interactive</span>
+                        </div>
+                        <h3 class="project-title"><a href="https://overthehorizon.srinivasa.dev/" class="project-primary-link" target="_blank" rel="noopener noreferrer">Over The Horizon</a></h3>
+                        <p class="project-desc">
+                            An indie 3D low-poly planetary driving odyssey built with Three.js and WebGL. Explore 9 miniature spherical planets with custom gravity physics and procedural WebAudio soundscapes.
+                        </p>
+                        <div class="project-tags">
+                        <span class="project-tag">Three.js</span>
+                        <span class="project-tag">WebGL</span>
+                        <span class="project-tag">WebAudio</span>
+                        <span class="project-tag">Game</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="project-links-group">
+                            <a href="https://overthehorizon.srinivasa.dev/" class="project-action-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
+                            <a href="https://github.com/srinivasa-dev/over-the-horizon" class="project-action-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-row" data-category="mobile">
+                    <div class="project-img-wrapper">
+                        <div class="project-media">
+                            <img src="/assets/imgs/projects/daily-kannada.jpg" alt="Daily Kannada Flutter app banner" class="project-media-img" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta-row">
+                            <div class="project-num">03</div>
+                        <span class="project-category-badge">Mobile &amp; Flutter</span>
+                        </div>
+                        <h3 class="project-title"><a href="https://play.google.com/store/apps/details?id=dev.srinivasa.dailykannada" class="project-primary-link" target="_blank" rel="noopener noreferrer">Daily Kannada</a></h3>
+                        <p class="project-desc">
+                            A Flutter mobile app and web companion helping non-Kannada speakers learn everyday phrases through flashcards, quick translate, search, and text-to-speech pronunciation.
+                        </p>
+                        <div class="project-tags">
+                        <span class="project-tag">Flutter</span>
+                        <span class="project-tag">Dart</span>
+                        <span class="project-tag">TTS</span>
+                        <span class="project-tag">Play Store</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="project-links-group">
+                            <a href="https://play.google.com/store/apps/details?id=dev.srinivasa.dailykannada" class="project-action-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-play" aria-hidden="true"></i> Play Store</a>
+                        </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-row project-row-static" data-category="ai-systems">
+                    <div class="project-img-wrapper">
+                        <div class="project-media">
+                            <img src="/assets/imgs/projects/crusader-home-server.jpg" alt="Crusader Home Server private cloud and offline AI architecture" class="project-media-img" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta-row">
+                            <div class="project-num">04</div>
+                        <span class="project-category-badge">AI &amp; Systems</span>
+                        </div>
+                        <h3 class="project-title">Crusader Home Server</h3>
+                        <p class="project-desc">
+                            A headless 24/7 Mac mini Ubuntu home cloud (CasaOS, Nextcloud, MariaDB, Redis) paired with Crusader Brain—a 100% offline AI photo, OCR, face, and document search engine.
+                        </p>
+                        <div class="project-tags">
+                        <span class="project-tag">Ubuntu</span>
+                        <span class="project-tag">Nextcloud</span>
+                        <span class="project-tag">Llama 3.2</span>
+                        <span class="project-tag">CLIP / OCR</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <span class="project-private-badge"><i class="fas fa-lock" aria-hidden="true"></i> Private Build</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-row" data-category="tools-iot">
+                    <div class="project-img-wrapper">
+                        <div class="project-media">
+                            <img src="/assets/imgs/projects/retromp4fixer.png" alt="RetroMP4 Fixer in-browser WebAssembly restoration tool" class="project-media-img" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta-row">
+                            <div class="project-num">05</div>
+                        <span class="project-category-badge">Tools &amp; IoT</span>
+                        </div>
+                        <h3 class="project-title"><a href="https://retromp4fixer.srinivasa.dev" class="project-primary-link" target="_blank" rel="noopener noreferrer">RetroMP4 Fixer</a></h3>
+                        <p class="project-desc">
+                            A 100% private in-browser video and audio repair utility for vintage JXD, Dingoo, and 2000s handheld recordings powered by WebAssembly FFmpeg with zero server uploads.
+                        </p>
+                        <div class="project-tags">
+                        <span class="project-tag">WebAssembly</span>
+                        <span class="project-tag">FFmpeg</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Privacy</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="project-links-group">
+                            <a href="https://retromp4fixer.srinivasa.dev" class="project-action-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
+                            <a href="https://github.com/srinivasa-dev/retromp4fixer" class="project-action-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-row" data-category="mobile">
                     <div class="project-img-wrapper">
                         <div class="project-media project-media-contain">
-                            <img src="assets/imgs/wheel_slider.gif" alt="wheel_slider Demo" class="project-media-img">
+                            <img src="/assets/imgs/wheel_slider.gif" alt="wheel_slider Flutter package animation demo" class="project-media-img" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="project-info">
-                        <div class="project-num">01</div>
-                        <h3 class="project-title">wheel_slider</h3>
+                        <div class="project-meta-row">
+                            <div class="project-num">06</div>
+                        <span class="project-category-badge">Mobile &amp; Flutter</span>
+                        </div>
+                        <h3 class="project-title"><a href="https://pub.dev/packages/wheel_slider" class="project-primary-link" target="_blank" rel="noopener noreferrer">wheel_slider</a></h3>
                         <p class="project-desc">
-                            A highly customizable Dart package that allows you to scroll through items with a wheel-like
-                            look. Features extensive customization options for Flutter applications.
+                            A highly customizable Dart and Flutter package that renders smooth wheel-like scrolling pickers with extensive customization options across mobile, web, and desktop.
                         </p>
-                        <a href="https://pub.dev/packages/wheel_slider" aria-label="View Project" class="project-link"
-                            target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-row" data-project-url="https://github.com/srinivasa-dev/water-tank-monitor" role="link" tabindex="0" aria-label="Open Smart Water Tank Monitor project">
-                    <div class="project-img-wrapper">
-                        <div class="project-media">
-                            <img src="assets/imgs/smart-water-tank-ss.jpeg" alt="Smart water tank monitor screenshot"
-                                class="project-media-img project-media-top">
+                        <div class="project-tags">
+                        <span class="project-tag">Flutter</span>
+                        <span class="project-tag">Dart</span>
+                        <span class="project-tag">pub.dev</span>
+                        <span class="project-tag">Open Source</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="project-links-group">
+                            <a href="https://pub.dev/packages/wheel_slider" class="project-action-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> pub.dev</a>
+                            <a href="https://github.com/srinivasa-dev/wheel_slider" class="project-action-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
                         </div>
                     </div>
-                    <div class="project-info">
-                        <div class="project-num">02</div>
-                        <h3 class="project-title">Smart Water Tank Monitor</h3>
-                        <p class="project-desc">
-                            A smart water tank level monitoring system using ESP8266, an ultrasonic sensor, and a
-                            Cloudflare Worker to deliver live water level readings.
-                        </p>
-                        <a href="https://github.com/srinivasa-dev/water-tank-monitor" aria-label="View Project"
-                            class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-row" data-project-url="https://github.com/srinivasa-dev/link-in-bio" role="link" tabindex="0" aria-label="Open link-in-bio project">
-                    <div class="project-img-wrapper">
-                        <div class="project-media">
-                            <img src="assets/imgs/link_in_bio_ss.png" alt="Link in bio project screenshot"
-                                class="project-media-img project-media-top">
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-num">03</div>
-                        <h3 class="project-title">link-in-bio</h3>
-                        <p class="project-desc">
-                            A simple and customizable link-in-bio website built with HTML, CSS, and JavaScript to
-                            showcase important links in one minimal page.
-                        </p>
-                        <a href="https://github.com/srinivasa-dev/link-in-bio" aria-label="View Project"
-                            class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-row" data-project-url="https://www.1985.co.in/calup/" role="link" tabindex="0" aria-label="Open CalUp project">
-                    <div class="project-img-wrapper">
-                        <div class="project-media project-cover project-cover-calup">
-                            <span class="project-cover-orb"></span>
-                            <span class="project-cover-orb project-cover-orb-alt"></span>
-                            <span class="project-cover-arc"></span>
-                            <span class="project-cover-grid"></span>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-num">04</div>
-                        <h3 class="project-title">CalUp</h3>
-                        <p class="project-desc">
-                            A Flutter-based event management product built for corporate events, group travel, and
-                            hospitality workflows, with personalized attendee experiences, smart check-ins, and
-                            real-time event updates backed by Firebase and Django.
-                        </p>
-                        <a href="https://www.1985.co.in/calup/" aria-label="View Project" class="project-link"
-                            target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-row" data-project-url="https://www.1985.co.in/stamp/" role="link" tabindex="0" aria-label="Open Stamp project">
-                    <div class="project-img-wrapper">
-                        <div class="project-media project-cover project-cover-stamp">
-                            <span class="project-cover-orb"></span>
-                            <span class="project-cover-pulse"></span>
-                            <span class="project-cover-pulse project-cover-pulse-alt"></span>
-                            <span class="project-cover-grid"></span>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-num">05</div>
-                        <h3 class="project-title">Stamp</h3>
-                        <p class="project-desc">
-                            A Flutter healthcare app for tuberculosis treatment monitoring, built with offline-first
-                            flows, daily reminders, gamified patient engagement, and cloud-connected reporting to
-                            improve treatment adherence in low-connectivity environments.
-                        </p>
-                        <a href="https://www.1985.co.in/stamp/" aria-label="View Project" class="project-link"
-                            target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-row" data-project-url="https://www.1985.co.in/stockal/" role="link" tabindex="0" aria-label="Open Stockal project">
-                    <div class="project-img-wrapper">
-                        <div class="project-media project-cover project-cover-stockal">
-                            <span class="project-cover-orb"></span>
-                            <span class="project-cover-bars"></span>
-                            <span class="project-cover-line"></span>
-                            <span class="project-cover-grid"></span>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-num">06</div>
-                        <h3 class="project-title">Stockal</h3>
-                        <p class="project-desc">
-                            A Flutter investment platform focused on cross-border stock trading, combining real-time
-                            market data, scalable backend integrations, and a smooth mobile experience for global
-                            investing users.
-                        </p>
-                        <a href="https://www.1985.co.in/stockal/" aria-label="View Project" class="project-link"
-                            target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-row" data-project-url="https://github.com/srinivasa-dev/Flutter-Instagram-Clone" role="link" tabindex="0" aria-label="Open Flutter Instagram Clone project">
-                    <div class="project-img-wrapper">
-                        <div class="project-media">
-                            <img src="assets/imgs/instagram_clone_ss.png" alt="Flutter Instagram Clone Screenshot"
-                                class="project-media-img project-media-top">
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-num">07</div>
-                        <h3 class="project-title">Flutter Instagram Clone</h3>
-                        <p class="project-desc">
-                            A complete UI clone of Instagram built using Flutter and Dart, showcasing complex UI
-                            layouts, state management, and custom widget implementations.
-                        </p>
-                        <a href="https://github.com/srinivasa-dev/Flutter-Instagram-Clone" aria-label="View Project"
-                            class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-row" data-project-url="https://github.com/srinivasa-dev/ai-face-generator" role="link" tabindex="0" aria-label="Open AI Face Generator project">
-                    <div class="project-img-wrapper">
-                        <div class="project-media">
-                            <img src="assets/imgs/ai_face_generator_ss.png" alt="AI Face Generator Screenshot"
-                                class="project-media-img project-media-top">
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-num">08</div>
-                        <h3 class="project-title">AI Face Generator</h3>
-                        <p class="project-desc">
-                            An AI-powered application built with C++ and Flutter to generate completely random,
-                            realistic faces that do not actually exist in real life.
-                        </p>
-                        <a href="https://github.com/srinivasa-dev/ai-face-generator" aria-label="View Project"
-                            class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
+                </article>
 
             </div>
 
             <div class="projects-actions">
-                <button type="button" class="projects-toggle" aria-expanded="false" hidden>Show more</button>
+                <a href="/projects" class="projects-toggle">View all projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
         </div>
@@ -981,30 +1105,27 @@
         <div class="container">
             <div class="x-posts-heading">
                 <div>
-                    <p class="x-posts-eyebrow">Writing on X</p>
+                    <p class="x-posts-eyebrow">Writing on X &amp; Medium</p>
                     <h2 id="latest-thoughts-title" class="section-title">Latest <span class="fw-bold">Thoughts</span></h2>
                 </div>
-                <a href="https://x.com/TheSyntaxSinner" class="x-profile-link x-profile-link-desktop" target="_blank" rel="noopener noreferrer">
-                    Follow @TheSyntaxSinner <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                <div class="x-profile-links-desktop">
+                    <a href="https://x.com/TheSyntaxSinner" class="x-profile-link" target="_blank" rel="noopener noreferrer">
+                        Follow @TheSyntaxSinner <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="https://medium.com/@srinivasa-yadav" class="x-profile-link x-profile-link-solid" target="_blank" rel="noopener noreferrer">
+                        Medium <i class="fa-brands fa-medium" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="thoughts-bento" data-thoughts-bento aria-live="polite"></div>
+            <div class="x-profile-links-mobile">
+                <a href="https://x.com/TheSyntaxSinner" class="x-profile-link" target="_blank" rel="noopener noreferrer">
+                    @TheSyntaxSinner <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://medium.com/@srinivasa-yadav" class="x-profile-link x-profile-link-solid" target="_blank" rel="noopener noreferrer">
+                    Medium <i class="fa-brands fa-medium" aria-hidden="true"></i>
                 </a>
             </div>
-            <div class="x-posts-carousel-shell">
-                <div class="x-posts-carousel-controls" data-x-carousel-controls hidden>
-                    <button type="button" class="x-carousel-button" data-x-carousel-previous
-                        aria-label="Show previous posts" aria-controls="x-posts-carousel">
-                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="x-carousel-button" data-x-carousel-next
-                        aria-label="Show next posts" aria-controls="x-posts-carousel">
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <div id="x-posts-carousel" class="x-posts-grid" data-x-posts role="region"
-                    aria-label="Latest posts on X" aria-live="polite" tabindex="0"></div>
-            </div>
-            <a href="https://x.com/TheSyntaxSinner" class="x-profile-link x-profile-link-mobile" target="_blank" rel="noopener noreferrer">
-                Follow @TheSyntaxSinner <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-            </a>
         </div>
     </section>
 
@@ -1024,35 +1145,82 @@
             </p>
 
             <div class="beyond-grid">
-                <a href="https://www.strava.com/athletes/the_cybernaut" target="_blank" class="beyond-card beyond-card-cycling">
+                <article class="beyond-card beyond-card-photo">
+                    <div class="beyond-mosaic" role="group" aria-label="Selected photography from Unsplash">
+                        <button type="button" class="beyond-mosaic-tile beyond-mosaic-lead"
+                            data-lightbox-index="0"
+                            data-full-src="https://images.unsplash.com/photo-1757866604704-a6c77a325049?q=85&w=1800&auto=format&fit=crop"
+                            aria-label="Expand golden-hour rural road photograph">
+                            <img src="https://images.unsplash.com/photo-1757866604704-a6c77a325049?q=80&w=1080&auto=format&fit=crop"
+                                alt="Golden-hour rural road framed by palm trees" loading="lazy" decoding="async">
+                        </button>
+                        <button type="button" class="beyond-mosaic-tile"
+                            data-lightbox-index="1"
+                            data-full-src="https://images.unsplash.com/photo-1782633696050-071077e4147d?q=85&w=1800&auto=format&fit=crop"
+                            aria-label="Expand classical dome architecture photograph">
+                            <img src="https://images.unsplash.com/photo-1782633696050-071077e4147d?q=80&w=1080&auto=format&fit=crop"
+                                alt="Low-angle architectural view of a classical stone dome and cupola against a deep blue sky" loading="lazy" decoding="async">
+                        </button>
+                        <button type="button" class="beyond-mosaic-tile"
+                            data-lightbox-index="2"
+                            data-full-src="https://images.unsplash.com/photo-1793113975307-9c26d614281a?q=85&w=1800&auto=format&fit=crop"
+                            aria-label="Expand sunset transmission tower silhouette photograph">
+                            <img src="https://images.unsplash.com/photo-1793113975307-9c26d614281a?q=80&w=1080&auto=format&fit=crop"
+                                alt="Silhouette of a tall electricity transmission tower against a vibrant orange sunset sky" loading="lazy" decoding="async">
+                        </button>
+                    </div>
+                    <div class="beyond-copy-row">
+                        <div class="beyond-copy">
+                            <div class="beyond-label">Photography</div>
+                            <p>Framing light, streets, and quiet details beyond the screen.</p>
+                        </div>
+                        <a href="https://unsplash.com/@jiltedsnowman" target="_blank" rel="noopener noreferrer" class="beyond-pill-cta">
+                            Unsplash <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="beyond-card beyond-card-cycling">
                     <div class="beyond-visual">
                         <img src="https://images.unsplash.com/photo-1773025879256-7c4faa57a473?q=80&w=1035&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                            alt="Cycling preview" class="beyond-photo-img beyond-photo-img-cycling">
-                        <span class="beyond-icon"><i class="fas fa-bicycle"></i></span>
+                            alt="Road bicycle preview" class="beyond-photo-img beyond-photo-img-cycling" loading="lazy" decoding="async">
                     </div>
-                    <div class="beyond-copy">
-                        <div class="beyond-label">Cycling</div>
-                        <p>Long rides, endurance mindset, and consistency outside software.</p>
-                        <span class="beyond-link">View on Strava</span>
+                    <div class="beyond-copy-row">
+                        <div class="beyond-copy">
+                            <div class="beyond-label">Cycling</div>
+                            <p>Long rides, endurance mindset, and consistency outside software.</p>
+                        </div>
+                        <a href="https://www.strava.com/athletes/the_cybernaut" target="_blank" rel="noopener noreferrer" class="beyond-pill-cta beyond-stretched-cta">
+                            Strava <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
                     </div>
-                </a>
-
-                <a href="https://unsplash.com/@jiltedsnowman" target="_blank" class="beyond-card beyond-card-photo">
-                    <div class="beyond-visual">
-                        <img src="https://images.unsplash.com/photo-1757866604704-a6c77a325049?q=80&w=1035&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                            alt="Photography preview" class="beyond-photo-img">
-                        <span class="beyond-glow"></span>
-                        <span class="beyond-icon"><i class="fas fa-camera-retro"></i></span>
-                    </div>
-                    <div class="beyond-copy">
-                        <div class="beyond-label">Photography</div>
-                        <p>Framing light, streets, and quiet details beyond the screen.</p>
-                        <span class="beyond-link">View on Unsplash</span>
-                    </div>
-                </a>
+                </article>
             </div>
         </div>
     </section>
+
+    <dialog id="photo-lightbox" class="photo-lightbox" closedby="any" aria-label="Photography preview">
+        <div class="photo-lightbox-bar">
+            <span class="photo-lightbox-count" data-lightbox-count>1 / 3</span>
+            <div class="photo-lightbox-actions">
+                <a href="https://unsplash.com/@jiltedsnowman" target="_blank" rel="noopener noreferrer" class="photo-lightbox-unsplash">
+                    Unsplash <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <button type="button" class="photo-lightbox-close" data-lightbox-close aria-label="Close photo preview" autofocus>
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <div class="photo-lightbox-stage">
+            <button type="button" class="photo-lightbox-nav photo-lightbox-prev" data-lightbox-prev aria-label="Previous photo">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <img src="" alt="" class="photo-lightbox-img" data-lightbox-img>
+            <button type="button" class="photo-lightbox-nav photo-lightbox-next" data-lightbox-next aria-label="Next photo">
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+        </div>
+    </dialog>
 
     <div class="section-divider section-divider-light" aria-hidden="true">
         <div class="container">
@@ -1127,13 +1295,33 @@
     <div class="terminal-overlay" data-terminal hidden>
         <div class="terminal-shell" role="dialog" aria-label="Terminal mode">
             <div class="terminal-bar">
-                <span class="terminal-title">srinivasa.dev.terminal</span>
-                <button type="button" class="terminal-close" aria-label="Close terminal">Close</button>
+                <div class="terminal-title">
+                    <span class="terminal-badge" aria-hidden="true">Sn.</span>
+                    <span>srinivasa.dev/sh</span>
+                </div>
+                <div class="terminal-bar-actions">
+                    <div class="terminal-theme-pills" role="group" aria-label="Terminal theme">
+                        <button type="button" class="terminal-theme-pill is-active" data-terminal-theme="default" aria-pressed="true">Mono</button>
+                        <button type="button" class="terminal-theme-pill" data-terminal-theme="matrix" aria-pressed="false">Matrix</button>
+                        <button type="button" class="terminal-theme-pill" data-terminal-theme="amber" aria-pressed="false">Amber</button>
+                    </div>
+                    <button type="button" class="terminal-close" aria-label="Close terminal">Close</button>
+                </div>
             </div>
-            <div class="terminal-screen" role="log"></div>
+            <div class="terminal-screen" role="log" aria-live="polite"></div>
+            <div class="terminal-quick-chips" role="toolbar" aria-label="Quick terminal commands">
+                <button type="button" class="terminal-chip" data-terminal-chip="help">help</button>
+                <button type="button" class="terminal-chip" data-terminal-chip="whoami">whoami</button>
+                <button type="button" class="terminal-chip" data-terminal-chip="ships">ships</button>
+                <button type="button" class="terminal-chip" data-terminal-chip="thoughts">thoughts</button>
+                <button type="button" class="terminal-chip" data-terminal-chip="ask" data-terminal-chip-mode="prefill">ask…</button>
+                <button type="button" class="terminal-chip" data-terminal-chip="rps">rps</button>
+                <button type="button" class="terminal-chip" data-terminal-chip="clear">clear</button>
+            </div>
             <div class="terminal-input-row">
-                <span class="terminal-prompt">visitor@srinivasa:~$</span>
-                <input type="text" class="terminal-input" name="terminal-input" aria-label="Terminal input" spellcheck="false" autocomplete="off" placeholder="type 'help'" maxlength="120">
+                <span class="terminal-prompt" aria-hidden="true">~/srinivasa $</span>
+                <input type="text" class="terminal-input" name="terminal-input" aria-label="Terminal input" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="send" placeholder="type 'help', press Tab, or ask anything..." maxlength="120">
+                <button type="button" class="terminal-run" aria-label="Run command">Run</button>
             </div>
         </div>
     </div>
@@ -1143,8 +1331,8 @@
     </button>
 
     <!-- Scripts -->
-    <script src="/assets/js/sn.js?v=20260618-2" onerror="window.__appBoot?.markFailed('We could not load the page properly. Please refresh and try again.')"></script>
-    <script src="/assets/js/terminal.js?v=20260321"></script>
+    <script src="/assets/js/sn.js?v=20261201-4" onerror="window.__appBoot?.markFailed('We could not load the page properly. Please refresh and try again.')"></script>
+    <script src="/assets/js/terminal.js?v=20261201-4"></script>
     <script type="module" src="/assets/js/firebase.js?v=20260321"></script>
     <script type="module">
         import { CLARITY_KEY } from '/assets/js/apikeys.js?v=20260321';
