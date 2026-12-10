@@ -450,16 +450,22 @@ document.addEventListener('DOMContentLoaded', () => {
             return stream;
         };
 
-        const fetchThoughts = () => fetch('/api/thoughts')
-            .then(response => {
+        const fetchThoughts = async () => {
+            const controller = new AbortController();
+            const timeoutId = window.setTimeout(() => controller.abort(), 4500);
+
+            try {
+                const response = await fetch('/api/thoughts', { signal: controller.signal });
                 if (!response.ok) throw new Error('Thoughts API failed');
-                return response.json();
-            })
-            .catch(() => fetch('/assets/data/thoughts.json', { cache: 'no-store' })
-                .then(r => {
-                    if (!r.ok) throw new Error('Could not load thoughts data.');
-                    return r.json();
-                }));
+                return await response.json();
+            } catch {
+                const fallbackResponse = await fetch('/assets/data/thoughts.json', { cache: 'no-store' });
+                if (!fallbackResponse.ok) throw new Error('Could not load thoughts data.');
+                return await fallbackResponse.json();
+            } finally {
+                window.clearTimeout(timeoutId);
+            }
+        };
 
         fetchThoughts()
             .then(data => {

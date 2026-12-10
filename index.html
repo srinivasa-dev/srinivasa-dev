@@ -319,6 +319,7 @@
 
         .hero-img-box img {
             width: 100%;
+            height: auto;
             max-width: 620px;
             margin-left: auto;
         }
@@ -543,11 +544,14 @@
         (function () {
             const boot = {
                 hasFailed: false,
+                isReady: false,
+                domReady: false,
+                cssReady: false,
                 isVisible: false,
                 revealTimeoutId: null,
                 timeoutId: null,
                 show() {
-                    if (boot.isVisible) {
+                    if (boot.isVisible || boot.isReady) {
                         return;
                     }
 
@@ -557,11 +561,21 @@
                         boot.isVisible = true;
                     }
                 },
+                tryReady() {
+                    if (boot.domReady && boot.cssReady) {
+                        boot.markReady();
+                    }
+                },
+                markCssReady() {
+                    boot.cssReady = true;
+                    boot.tryReady();
+                },
                 markReady() {
-                    if (boot.hasFailed) {
+                    if (boot.hasFailed || boot.isReady) {
                         return;
                     }
 
+                    boot.isReady = true;
                     const loader = document.querySelector('[data-boot-loader]');
                     if (loader) {
                         loader.hidden = true;
@@ -576,6 +590,7 @@
                 },
                 markFailed(message) {
                     boot.hasFailed = true;
+                    boot.isReady = false;
                     boot.show();
                     const title = document.querySelector('[data-boot-title]');
                     const copy = document.querySelector('[data-boot-copy]');
@@ -600,26 +615,41 @@
             });
 
             document.addEventListener('DOMContentLoaded', () => {
+                boot.domReady = true;
+                boot.tryReady();
+                if (boot.isReady || boot.hasFailed) {
+                    return;
+                }
+
                 boot.revealTimeoutId = window.setTimeout(() => {
                     boot.show();
                 }, 1200);
 
                 boot.timeoutId = window.setTimeout(() => {
-                    if (!boot.hasFailed) {
+                    if (!boot.hasFailed && !boot.isReady) {
                         boot.markFailed('This is taking longer than expected. Please refresh the page and try again.');
                     }
                 }, 7000);
             });
         })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <!-- Google Fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <!-- Devicon for precise skill icons -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css">
+    </noscript>
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/sn.css?v=20261201-7" onerror="window.__appBoot?.markFailed('We could not load the page properly. Please refresh and try again.')">
+    <link rel="stylesheet" href="/assets/css/sn.css?v=20261210-1" onload="window.__appBoot?.markCssReady()" onerror="window.__appBoot?.markFailed('We could not load the page properly. Please refresh and try again.')">
 </head>
 
 <body>
@@ -687,7 +717,7 @@
                 </div>
             </div>
             <div class="hero-img-box">
-                <img src="assets/imgs/hero_boy.png" alt="Srinivasa Yadav Flutter developer portfolio illustration">
+                <img src="assets/imgs/hero_boy.png" alt="Srinivasa Yadav Flutter developer portfolio illustration" width="1024" height="723" fetchpriority="high" decoding="async">
             </div>
         </div>
     </section>
@@ -702,7 +732,7 @@
     <section id="about" class="section bg-white">
         <div class="container about-wrapper">
             <div class="about-img">
-                <img src="assets/imgs/about_boy.png" alt="About Srinivasa Yadav, Flutter developer">
+                <img src="assets/imgs/about_boy.png" alt="About Srinivasa Yadav, Flutter developer" width="1023" height="1058" loading="lazy" decoding="async">
             </div>
             <div class="about-text">
                 <h2 class="section-title" style="text-align: left;">About <span class="fw-bold">Me</span></h2>
@@ -1331,24 +1361,43 @@
     </button>
 
     <!-- Scripts -->
-    <script src="/assets/js/sn.js?v=20261201-4" onerror="window.__appBoot?.markFailed('We could not load the page properly. Please refresh and try again.')"></script>
-    <script src="/assets/js/terminal.js?v=20261201-4"></script>
-    <script type="module" src="/assets/js/firebase.js?v=20260321"></script>
-    <script type="module">
-        import { CLARITY_KEY } from '/assets/js/apikeys.js?v=20260321';
+    <script defer src="/assets/js/sn.js?v=20261210-1" onerror="window.__appBoot?.markFailed('We could not load the page properly. Please refresh and try again.')"></script>
+    <script defer src="/assets/js/terminal.js?v=20261210-1"></script>
+    <script>
+        (function () {
+            const loadTelemetry = () => {
+                import('/assets/js/firebase.js?v=20260321').catch(() => {});
+                import('/assets/js/apikeys.js?v=20260321')
+                    .then(({ CLARITY_KEY }) => {
+                        if (!CLARITY_KEY) return;
+                        (function (c, l, a, r, i, t, y) {
+                            c[a] = c[a] || function () {
+                                (c[a].q = c[a].q || []).push(arguments);
+                            };
+                            t = l.createElement(r);
+                            t.async = 1;
+                            t.src = `https://www.clarity.ms/tag/${i}`;
+                            y = l.getElementsByTagName(r)[0];
+                            y.parentNode.insertBefore(t, y);
+                        })(window, document, 'clarity', 'script', CLARITY_KEY);
+                    })
+                    .catch(() => {});
+            };
 
-        if (CLARITY_KEY) {
-            (function (c, l, a, r, i, t, y) {
-                c[a] = c[a] || function () {
-                    (c[a].q = c[a].q || []).push(arguments);
-                };
-                t = l.createElement(r);
-                t.async = 1;
-                t.src = `https://www.clarity.ms/tag/${i}`;
-                y = l.getElementsByTagName(r)[0];
-                y.parentNode.insertBefore(t, y);
-            })(window, document, 'clarity', 'script', CLARITY_KEY);
-        }
+            const scheduleTelemetry = () => {
+                if ('requestIdleCallback' in window) {
+                    window.requestIdleCallback(loadTelemetry, { timeout: 3000 });
+                } else {
+                    window.setTimeout(loadTelemetry, 1500);
+                }
+            };
+
+            if (document.readyState === 'complete') {
+                scheduleTelemetry();
+            } else {
+                window.addEventListener('load', scheduleTelemetry, { once: true });
+            }
+        })();
     </script>
 </body>
 

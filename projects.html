@@ -345,9 +345,16 @@
         ]
 }
     </script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/assets/css/sn.css?v=20261201-7">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
+    <link rel="stylesheet" href="/assets/css/sn.css?v=20261210-1">
 </head>
 
 <body>
@@ -1051,24 +1058,43 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <script src="/assets/js/sn.js?v=20261201-4"></script>
-    <script src="/assets/js/terminal.js?v=20261201-4"></script>
-    <script type="module" src="/assets/js/firebase.js?v=20260321"></script>
-    <script type="module">
-        import { CLARITY_KEY } from '/assets/js/apikeys.js?v=20260321';
+    <script defer src="/assets/js/sn.js?v=20261210-1"></script>
+    <script defer src="/assets/js/terminal.js?v=20261210-1"></script>
+    <script>
+        (function () {
+            const loadTelemetry = () => {
+                import('/assets/js/firebase.js?v=20260321').catch(() => {});
+                import('/assets/js/apikeys.js?v=20260321')
+                    .then(({ CLARITY_KEY }) => {
+                        if (!CLARITY_KEY) return;
+                        (function (c, l, a, r, i, t, y) {
+                            c[a] = c[a] || function () {
+                                (c[a].q = c[a].q || []).push(arguments);
+                            };
+                            t = l.createElement(r);
+                            t.async = 1;
+                            t.src = `https://www.clarity.ms/tag/${i}`;
+                            y = l.getElementsByTagName(r)[0];
+                            y.parentNode.insertBefore(t, y);
+                        })(window, document, 'clarity', 'script', CLARITY_KEY);
+                    })
+                    .catch(() => {});
+            };
 
-        if (CLARITY_KEY) {
-            (function (c, l, a, r, i, t, y) {
-                c[a] = c[a] || function () {
-                    (c[a].q = c[a].q || []).push(arguments);
-                };
-                t = l.createElement(r);
-                t.async = 1;
-                t.src = `https://www.clarity.ms/tag/${i}`;
-                y = l.getElementsByTagName(r)[0];
-                y.parentNode.insertBefore(t, y);
-            })(window, document, 'clarity', 'script', CLARITY_KEY);
-        }
+            const scheduleTelemetry = () => {
+                if ('requestIdleCallback' in window) {
+                    window.requestIdleCallback(loadTelemetry, { timeout: 3000 });
+                } else {
+                    window.setTimeout(loadTelemetry, 1500);
+                }
+            };
+
+            if (document.readyState === 'complete') {
+                scheduleTelemetry();
+            } else {
+                window.addEventListener('load', scheduleTelemetry, { once: true });
+            }
+        })();
     </script>
 </body>
 
