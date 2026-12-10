@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'ships [category] — featured or filtered projects',
             'grep <keyword> — search all 19 projects',
             'stack / uses — core tools & architecture',
-            'thoughts / x — Medium essay & recent X posts',
+            'thoughts / x — Substack essay & recent X posts',
             'beyond — cycling, @jiltedsnowman photos & languages',
             'open <target> — open project, social, or section',
             'copy <target> — copy email or link to clipboard',
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '  "website": "https://srinivasa.dev",',
             '  "github": "https://github.com/srinivasa-dev",',
             '  "linkedin": "https://linkedin.com/in/srinivasa-yadav",',
-            '  "medium": "https://medium.com/@srinivasa-yadav",',
+            '  "substack": "https://sriyadav.substack.com/t/tech",',
             '  "unsplash": "https://unsplash.com/@jiltedsnowman",',
             '  "email": "hello@srinivasa.dev"',
             '}',
@@ -809,7 +809,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cat: 'cat <file|project-slug> — Read virtual files (`about.txt`, `experience.log`, `.secret`) or a project card.',
         ls: 'ls [-a] [projects] — List virtual files (use `-a` for hidden files or `ls projects`).',
         open: 'open <target> — Jump to a section, project (`open bitebook`), profile (`open github`), or `open resume`.',
-        copy: 'copy <email|github|linkedin|medium|unsplash|resume|site> — Copy a link to clipboard.',
+        copy: 'copy <email|github|linkedin|substack|unsplash|resume|site> — Copy a link to clipboard.',
         theme: 'theme [default|matrix|amber] — Switch color scheme cleanly.',
         rps: 'rps [rock|paper|scissors] — Play Rock–Paper–Scissors (tracks your session score).',
         roll: 'roll [NdS] — Roll dice (e.g. `roll d20`, `roll 2d6`).',
@@ -940,7 +940,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ];
             }
             if (dir === 'thoughts' || dir === 'thoughts/') {
-                return ['thoughts/: medium-featured.json  x-posts.json  (run `thoughts` or `x`)'];
+                return ['thoughts/: substack-featured.json  x-posts.json  (run `thoughts` or `x`)'];
             }
             const base = ['about.txt', 'beyond-code.json', 'experience.log', 'projects/', 'resume.pdf', 'socials.json', 'thoughts/'];
             if (showHidden) base.unshift('.motd', '.secret');
@@ -979,7 +979,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const directMap = {
                 github: ['https://github.com/srinivasa-dev', 'GitHub'],
                 linkedin: ['https://linkedin.com/in/srinivasa-yadav', 'LinkedIn'],
-                medium: ['https://medium.com/@srinivasa-yadav', 'Medium'],
+                substack: ['https://sriyadav.substack.com/t/tech', 'Substack'],
                 unsplash: ['https://unsplash.com/@jiltedsnowman', 'Unsplash'],
                 resume: ['https://srinivasa.dev/srinivasa-resume.pdf', 'Resume PDF'],
                 projects: ['/projects', 'Projects archive'],
@@ -1009,13 +1009,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 email: ['hello@srinivasa.dev', 'email'],
                 github: ['https://github.com/srinivasa-dev', 'GitHub URL'],
                 linkedin: ['https://linkedin.com/in/srinivasa-yadav', 'LinkedIn URL'],
-                medium: ['https://medium.com/@srinivasa-yadav', 'Medium URL'],
+                substack: ['https://sriyadav.substack.com/t/tech', 'Substack URL'],
                 unsplash: ['https://unsplash.com/@jiltedsnowman', 'Unsplash URL'],
                 resume: ['https://srinivasa.dev/srinivasa-resume.pdf', 'Resume URL'],
                 site: ['https://srinivasa.dev', 'Portfolio URL'],
             };
             const match = copyMap[target];
-            if (!match) return ['Usage: `copy <email|github|linkedin|medium|unsplash|resume|site>`'];
+            if (!match) return ['Usage: `copy <email|github|linkedin|substack|unsplash|resume|site>`'];
             return copyToClipboard(match[0], match[1]);
         },
         bestat: () => [
@@ -1048,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'Website: https://srinivasa.dev',
             'GitHub: https://github.com/srinivasa-dev',
             'LinkedIn: https://linkedin.com/in/srinivasa-yadav',
-            'Medium: https://medium.com/@srinivasa-yadav',
+            'Substack: https://sriyadav.substack.com/t/tech',
             'Unsplash: https://unsplash.com/@jiltedsnowman',
             'Resume: https://srinivasa.dev/srinivasa-resume.pdf',
             'Email: hello@srinivasa.dev',
@@ -1061,12 +1061,12 @@ document.addEventListener('DOMContentLoaded', () => {
         thoughts: async () => {
             const data = await loadThoughts();
             if (!data) {
-                return ['Medium essays: https://medium.com/@srinivasa-yadav'];
+                return ['Substack essays: https://sriyadav.substack.com/t/tech'];
             }
             const featured = data.featuredArticle;
             const list = [];
             if (featured?.title) {
-                list.push(`Featured Medium essay: ${featured.title}`);
+                list.push(`Featured Substack essay: ${featured.title}`);
                 if (featured.excerpt) list.push(featured.excerpt);
                 if (featured.url) list.push(`Read: ${featured.url}`);
             }
@@ -1075,7 +1075,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (art?.title && art?.url) list.push(`• ${art.title} — ${art.url}`);
                 });
             }
-            return list.length ? list : ['Medium: https://medium.com/@srinivasa-yadav'];
+            return list.length ? list : ['Substack: https://sriyadav.substack.com/t/tech'];
         },
         x: async () => {
             try {
@@ -1239,7 +1239,7 @@ document.addEventListener('DOMContentLoaded', () => {
     terminalCommands.tools = () => terminalCommands.uses();
     terminalCommands.work = () => terminalCommands.bestat();
     terminalCommands.articles = () => terminalCommands.thoughts();
-    terminalCommands.medium = () => terminalCommands.thoughts();
+    terminalCommands.substack = () => terminalCommands.thoughts();
     terminalCommands.photography = () => terminalCommands.photo();
     terminalCommands.unsplash = () => terminalCommands.photo();
     terminalCommands.strava = () => terminalCommands.cycling();
@@ -1403,7 +1403,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cmd === 'cat' || cmd === 'read' || cmd === 'open') {
             loadProjects().then((projects) => {
                 const candidates = [
-                    ...(cmd === 'cat' || cmd === 'read' ? Object.keys(virtualFiles) : ['github', 'linkedin', 'medium', 'unsplash', 'resume', 'projects', 'about', 'skills', 'experience', 'beyond', 'contact']),
+                    ...(cmd === 'cat' || cmd === 'read' ? Object.keys(virtualFiles) : ['github', 'linkedin', 'substack', 'unsplash', 'resume', 'projects', 'about', 'skills', 'experience', 'beyond', 'contact']),
                     ...projects.map((p) => p.id),
                 ];
                 const hits = candidates.filter((c) => c.toLowerCase().startsWith(partial));

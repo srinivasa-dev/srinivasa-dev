@@ -13,7 +13,7 @@
   <a href="https://srinivasa.dev/projects">Projects (19)</a> ·
   <a href="https://github.com/srinivasa-dev">GitHub</a> ·
   <a href="https://www.linkedin.com/in/srinivasa-yadav/">LinkedIn</a> ·
-  <a href="https://medium.com/@srinivasa-yadav">Medium</a> ·
+  <a href="https://sriyadav.substack.com/t/tech">Substack</a> ·
   <a href="https://unsplash.com/@jiltedsnowman">Unsplash</a> ·
   <a href="https://srinivasa.dev/srinivasa-resume.pdf">Resume</a> ·
   <a href="mailto:hello@srinivasa.dev">Email</a>
@@ -101,7 +101,7 @@ const contact = {
   projects: "<a href="https://srinivasa.dev/projects">https://srinivasa.dev/projects</a>",
   github: "<a href="https://github.com/srinivasa-dev">https://github.com/srinivasa-dev</a>",
   linkedin: "<a href="https://www.linkedin.com/in/srinivasa-yadav/">https://www.linkedin.com/in/srinivasa-yadav/</a>",
-  medium: "<a href="https://medium.com/@srinivasa-yadav">https://medium.com/@srinivasa-yadav</a>",
+  substack: "<a href="https://sriyadav.substack.com/t/tech">https://sriyadav.substack.com/t/tech</a>",
   unsplash: "<a href="https://unsplash.com/@jiltedsnowman">https://unsplash.com/@jiltedsnowman</a>",
   email: "<a href="mailto:hello@srinivasa.dev">hello@srinivasa.dev</a>"
 };
@@ -117,8 +117,8 @@ const contact = {
   <a href="https://github.com/srinivasa-dev">
     <img src="https://img.shields.io/badge/GitHub-srinivasa--dev-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub">
   </a>
-  <a href="https://medium.com/@srinivasa-yadav">
-    <img src="https://img.shields.io/badge/Medium-Writing-111111?style=flat-square&logo=medium&logoColor=white" alt="Medium">
+  <a href="https://sriyadav.substack.com/t/tech">
+    <img src="https://img.shields.io/badge/Substack-Writing-111111?style=flat-square&logo=substack&logoColor=white" alt="Substack">
   </a>
   <a href="https://unsplash.com/@jiltedsnowman">
     <img src="https://img.shields.io/badge/Unsplash-Photography-111111?style=flat-square&logo=unsplash&logoColor=white" alt="Unsplash">

@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Latest Thoughts Bento Split (Featured Medium essay + X stream)
+    // Latest Thoughts Bento Split (Featured Substack essay + X stream)
     const xPostsSection = document.querySelector('#latest-thoughts');
     const thoughtsBento = document.querySelector('[data-thoughts-bento]');
     const xPostsDivider = document.querySelector('[data-x-posts-divider]');
@@ -346,10 +346,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const kicker = document.createElement('span');
             kicker.className = 'thought-featured-kicker';
-            const kickerIcon = document.createElement('i');
-            kickerIcon.className = 'fa-brands fa-medium';
+            const kickerIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            kickerIcon.setAttribute('width', '12');
+            kickerIcon.setAttribute('height', '12');
+            kickerIcon.setAttribute('viewBox', '0 0 24 24');
+            kickerIcon.setAttribute('fill', 'currentColor');
             kickerIcon.setAttribute('aria-hidden', 'true');
-            kicker.append(kickerIcon, document.createTextNode(' Featured Essay · Medium'));
+            const kickerPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            kickerPath.setAttribute('d', 'M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z');
+            kickerIcon.append(kickerPath);
+            kicker.append(kickerIcon, document.createTextNode(' Featured Essay · Substack'));
 
             const dateEl = document.createElement('span');
             dateEl.className = 'thought-featured-date';
@@ -390,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cta.setAttribute('aria-hidden', 'true');
             const ctaIcon = document.createElement('i');
             ctaIcon.className = 'fas fa-arrow-up-right-from-square';
-            cta.append(document.createTextNode('Read on Medium '), ctaIcon);
+            cta.append(document.createTextNode('Read on Substack '), ctaIcon);
 
             footer.append(tagsWrap, cta);
             card.append(top, footer);

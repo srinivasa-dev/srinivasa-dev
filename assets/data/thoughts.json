@@ -1,13 +1,11 @@
 {
   "featuredArticle": {
-    "title": "Apple Left My 2011 Mac For Dead. A 1-Line Python Fix Brought It Back to Life.",
-    "excerpt": "A few days ago, I pulled out an old 2011 Mac mini. Honestly, these older unibody Intel Macs are still absolute beasts. They have upgradeable RAM, two internal drive bays, full-sized ports,…",
-    "date": "Nov 26, 2026",
-    "url": "https://srinivasa-yadav.medium.com/apple-left-my-2011-mac-for-dead-a-1-line-python-fix-brought-it-back-to-life-b99ce91442c7",
+    "title": "I Turned a 15-Year-Old Mac mini Into an 11W Private Cloud & Offline AI Brain (And Fired iCloud)",
+    "excerpt": "How a dusty 2011 Sandy Bridge Mac mini survived Broadcom driver hell, a birthday-cake emoji database crash, and 96°C thermal meltdowns to run Nextcloud, Redis, and Llama 3.2 24/7.",
+    "date": "Dec 6, 2026",
+    "url": "https://sriyadav.substack.com/p/2011-mac-mini-private-cloud-offline-ai-brain-93bbc6382a3b",
     "tags": [
-      "apple",
-      "macos",
-      "tech-support"
+      "Tech"
     ]
   },
   "xPosts": [

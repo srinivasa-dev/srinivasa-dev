@@ -7,7 +7,7 @@
 - **Resume**: https://srinivasa.dev/srinivasa-resume.pdf
 - **GitHub**: https://github.com/srinivasa-dev
 - **LinkedIn**: https://linkedin.com/in/srinivasa-yadav
-- **Medium**: https://medium.com/@srinivasa-yadav
+- **Substack**: https://sriyadav.substack.com/t/tech
 - **Unsplash**: https://unsplash.com/@jiltedsnowman
 - **Email**: hello@srinivasa.dev
 
@@ -41,7 +41,7 @@
 - **wheel_slider**: Open-source Dart/Flutter wheel picker package on pub.dev (https://pub.dev/packages/wheel_slider)
 
 ## Writing & Beyond Code
-- **Writing**: Technical articles on Medium (also served dynamically at `/api/thoughts`) and X updates (`/api/x-posts`) covering Flutter internals, architecture, and systems.
+- **Writing**: Technical articles on Substack (`t/tech`, also served dynamically at `/api/thoughts`) and X updates (`/api/x-posts`) covering Flutter internals, architecture, and systems.
 - **Photography & Cycling**: Street, landscape, and architectural photography published on Unsplash (`@jiltedsnowman`), plus endurance road cycling logged on Strava.
 - **Interactive Terminal (`srinivasa.dev/sh`)**: Built-in monochrome shell supporting conversational Q&A (`ask`), virtual filesystem browsing (`ls`, `cat`, `open`, `grep`), live feeds (`thoughts`, `x`, `weather`), and `Mono` / `Matrix` / `Amber` themes.
 

@@ -6,10 +6,10 @@ const DEFAULT_X_POSTS = [
     "https://x.com/TheSyntaxSinner/status/2065649578628780342"
 ];
 
-const MEDIUM_FEED_URL = "https://medium.com/feed/@srinivasa-yadav";
-const MEDIUM_CACHE_KEY = "medium_rss_cache_v1";
+const SUBSTACK_FEED_URL = "https://sriyadav.substack.com/feed?tag=tech";
+const SUBSTACK_CACHE_KEY = "substack_tech_rss_cache_v1";
 const X_OEMBED_CACHE_KEY = "x_oembed_cache_v1";
-const MEDIUM_TTL_MS = 60 * 60 * 1000;
+const SUBSTACK_TTL_MS = 60 * 60 * 1000;
 
 function decodeEntities(str = "") {
     return str
@@ -111,14 +111,14 @@ function formatDate(rawDate) {
     });
 }
 
-async function getFeaturedMediumArticle(env) {
+async function getFeaturedSubstackArticle(env) {
     let cached = null;
     if (env.X_POSTS_KV) {
         try {
-            const raw = await env.X_POSTS_KV.get(MEDIUM_CACHE_KEY);
+            const raw = await env.X_POSTS_KV.get(SUBSTACK_CACHE_KEY);
             if (raw) {
                 cached = JSON.parse(raw);
-                if (cached?.article && Date.now() - (cached.cachedAt || 0) < MEDIUM_TTL_MS) {
+                if (cached?.article && Date.now() - (cached.cachedAt || 0) < SUBSTACK_TTL_MS) {
                     return cached.article;
                 }
             }
@@ -128,51 +128,55 @@ async function getFeaturedMediumArticle(env) {
     }
 
     try {
-        const res = await fetch(MEDIUM_FEED_URL, {
+        const res = await fetch(SUBSTACK_FEED_URL, {
             headers: { "User-Agent": "Mozilla/5.0" }
         });
-        if (!res.ok) throw new Error("Medium feed unavailable");
+        if (!res.ok) throw new Error("Substack feed unavailable");
         const xml = await res.text();
         const itemMatch = xml.match(/<item>([\s\S]*?)<\/item>/i);
-        if (!itemMatch) throw new Error("No Medium items found");
+        if (!itemMatch) throw new Error("No Substack tech items found");
         const itemXml = itemMatch[1];
 
         const titleMatch = itemXml.match(/<title>([\s\S]*?)<\/title>/i);
         const linkMatch = itemXml.match(/<link>([\s\S]*?)<\/link>/i);
         const pubMatch = itemXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
-        const contentMatch = itemXml.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/i)
-            || itemXml.match(/<description>([\s\S]*?)<\/description>/i);
+        const descMatch = itemXml.match(/<description>([\s\S]*?)<\/description>/i);
+        const contentMatch = itemXml.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/i);
 
         const title = titleMatch ? decodeEntities(titleMatch[1]).trim() : "";
         const rawUrl = linkMatch ? decodeEntities(linkMatch[1]).trim() : "";
-        const url = rawUrl.split("?source=")[0];
+        const url = rawUrl.split("?")[0];
         const date = pubMatch ? formatDate(decodeEntities(pubMatch[1]).trim()) : "";
 
-        const contentHtml = contentMatch ? decodeEntities(contentMatch[1]) : "";
-        const paraMatches = [...contentHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)];
-        const chunks = [];
-        for (const m of paraMatches) {
-            const clean = stripTags(m[1]);
-            if (clean.length >= 20) chunks.push(clean);
-            if (chunks.join(" ").length >= 145) break;
+        let excerpt = descMatch ? stripTags(descMatch[1]) : "";
+        if (excerpt.length < 20 && contentMatch) {
+            const contentHtml = decodeEntities(contentMatch[1]);
+            const paraMatches = [...contentHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)];
+            const chunks = [];
+            for (const m of paraMatches) {
+                const clean = stripTags(m[1]);
+                if (clean.length >= 20) chunks.push(clean);
+                if (chunks.join(" ").length >= 145) break;
+            }
+            excerpt = chunks.join(" ");
         }
-        let excerpt = chunks.join(" ");
         if (excerpt.length > 195) {
             excerpt = excerpt.slice(0, 192).replace(/\s+\S*$/, "") + "…";
         }
 
-        const tags = [...itemXml.matchAll(/<category>([\s\S]*?)<\/category>/gi)]
+        const rawTags = [...itemXml.matchAll(/<category>([\s\S]*?)<\/category>/gi)]
             .map(m => decodeEntities(m[1]).trim())
             .filter(Boolean)
             .slice(0, 3);
+        const tags = rawTags.length ? rawTags : ["Tech"];
 
-        if (!title || !url) throw new Error("Incomplete Medium item");
+        if (!title || !url) throw new Error("Incomplete Substack item");
 
         const article = { title, excerpt, date, url, tags };
         if (env.X_POSTS_KV) {
             try {
                 await env.X_POSTS_KV.put(
-                    MEDIUM_CACHE_KEY,
+                    SUBSTACK_CACHE_KEY,
                     JSON.stringify({ article, cachedAt: Date.now() })
                 );
             } catch {
@@ -221,7 +225,7 @@ export async function onRequestGet(context) {
     const cacheBefore = JSON.stringify(oembedCache);
     const [xPosts, featuredArticle] = await Promise.all([
         Promise.all(entries.slice(0, 4).map(entry => resolveXPost(entry, oembedCache))),
-        getFeaturedMediumArticle(env)
+        getFeaturedSubstackArticle(env)
     ]);
 
     if (env.X_POSTS_KV && JSON.stringify(oembedCache) !== cacheBefore) {
